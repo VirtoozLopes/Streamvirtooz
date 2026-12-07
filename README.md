@@ -14,6 +14,7 @@ Pacote profissional e 100% portável criado para o canal **VIRTOOZ** (live de jo
 | **Espaço E-CAN (Cena + Pop-up)** | 3 artes visuais prontas + carrossel editável + QR Code SVG 100% offline + upload de novas imagens direto pelo navegador. |
 | **Painel de Direção Web** | Mesa de corte estilo Stream Deck (`http://localhost:3456/panel/`) com controle direto do OBS via WebSocket, controle pelo celular no Wi-Fi, timers, tarjas animadas, alertas e **Botão Pânico**. |
 | **Filtros de Áudio no Microfone** | Já pré-configurados na fonte `Microfone Virtooz`: Supressão de Ruído IA (RNNoise) → Noise Gate → Compressor → Limitador. |
+| **Chat Unificado Medieval + Bot** | Fonte `Chat Unificado (Social Stream / SE)` já posicionada com CSS Medieval embutido + aba **Chat & Bot** no Painel com 11 comandos (`!ecan`, `!redes`, `!pix`...) e 3 timers prontos para copiar ([`chat/GUIA_CHAT_UNIFICADO_E_BOT.md`](chat/GUIA_CHAT_UNIFICADO_E_BOT.md)). |
 | **Portabilidade em 1 Clique** | Scripts `.bat` para instalar no PC de teste e transferir tudo pronto para o PC de casa sem quebrar nenhum caminho! |
 
 ---

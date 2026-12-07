@@ -333,11 +333,16 @@ function syncFormFromState(s) {
   setIfIdle("chInstagram", s.channel.instagram);
   setIfIdle("chTiktok", s.channel.tiktok);
   setIfIdle("chDiscord", s.channel.discord);
+  setIfIdle("chLivepix", s.channel.livepix || "livepix.gg/virtooz");
+  setIfIdle("chSchedule", s.channel.schedule || "Segunda, Quarta e Sexta a partir das 20h");
+  setIfIdle("chSetup", s.channel.setup || "PC Gamer Windows • OBS Studio + Streamvirtooz");
   setIfIdle("chTicker", (s.live.tickerItems || []).join("\n"));
 
   setIfIdle("obsHost", (s.obs && s.obs.host) || "127.0.0.1");
   setIfIdle("obsPort", (s.obs && s.obs.port) || 4455);
   setIfIdle("obsPassword", (s.obs && s.obs.password) || "");
+
+  renderBotKit(s);
 
   if (firstLoad) {
     populateSlideEditor(0);
@@ -657,9 +662,143 @@ document.getElementById("btnSaveChannel").onclick = () => {
       instagram: document.getElementById("chInstagram").value.trim(),
       tiktok: document.getElementById("chTiktok").value.trim(),
       discord: document.getElementById("chDiscord").value.trim(),
+      livepix: document.getElementById("chLivepix").value.trim(),
+      schedule: document.getElementById("chSchedule").value.trim(),
+      setup: document.getElementById("chSetup").value.trim(),
     },
     live: { tickerItems },
-  }, "Identidade do canal salva em todas as cenas!");
+  }, "Identidade do canal e comandos do bot atualizados!");
+};
+
+/* ============================================================================
+   ABA CHAT & BOT — COMANDOS DINÂMICOS E CÓPIA DE CSS MEDIEVAL
+   ============================================================================ */
+function buildBotKit(s) {
+  const ch = (s && s.channel) || {};
+  const ecan = (s && s.ecan) || {};
+  const name = ch.name || "VIRTOOZ";
+  const qrUrl = ecan.qrUrl || "https://twitch.tv/virtooz";
+  const twitch = ch.twitch || "twitch.tv/virtooz";
+  const youtube = ch.youtube || "youtube.com/@virtooz";
+  const ig = ch.instagram || "@virtooz";
+  const tt = ch.tiktok || "@virtooz";
+  const dc = ch.discord || "discord.gg/virtooz";
+  const pix = ch.livepix || "livepix.gg/virtooz";
+  const schedule = ch.schedule || "Segunda, Quarta e Sexta a partir das 20h";
+  const setup = ch.setup || "PC Gamer Windows • OBS Studio + Streamvirtooz";
+
+  const commands = [
+    { trigger: "!ecan", text: `Conheça o espaço E-CAN! Escaneie o QR Code na tela ou acesse: ${qrUrl}` },
+    { trigger: "!redes", text: `Siga ${name} em todas as redes → Twitch: ${twitch} | YouTube: ${youtube} | IG: ${ig} | TikTok: ${tt}` },
+    { trigger: "!pix", text: `Quer fortalecer a forja e mandar mensagem ao vivo na tela? Apoie via LivePix: ${pix}` },
+    { trigger: "!discord", text: `Entre na nossa Guilda do Discord para jogar junto e receber avisos de live: ${dc}` },
+    { trigger: "!horario", text: `As lives do ${name} acontecem: ${schedule}. Ative as notificações para não perder!` },
+    { trigger: "!setup", text: `Setup do ${name}: ${setup}` },
+    { trigger: "!multistream", text: `Estamos AO VIVO na Twitch (${twitch}) e no YouTube (${youtube}) ao mesmo tempo! Assista onde preferir.` },
+    { trigger: "!clip", text: `Curtiu a jogada? Na Twitch clique no ícone de Clipe; no YouTube clique em Clipe abaixo do vídeo e marque ${ig}!` },
+    { trigger: "!lurk", text: `Valeu demais pelo lurk! Pode deixar a forja acesa no fundo, bom descanso e volta quando puder!` },
+    { trigger: "!regras", text: `Regras da Guilda: 1) Respeito acima de tudo • 2) Sem spam ou links sem permissão • 3) Sem spoilers de jogos • 4) Divirta-se!` },
+    { trigger: "!comandos", text: `Comandos disponíveis: !ecan • !redes • !pix • !discord • !horario • !setup • !clip • !lurk • !regras` },
+  ];
+
+  const timers = [
+    { trigger: "TIMER 15 MIN — E-CAN", text: `Já conhece o espaço E-CAN? Confira os detalhes na tela, escaneie o QR Code ou digite !ecan no chat!` },
+    { trigger: "TIMER 20 MIN — REDES", text: `Curtindo a gameplay? Deixe o like no YouTube, siga na Twitch e ative o sininho para acompanhar todas as lives do ${name}! Digite !redes` },
+    { trigger: "TIMER 25 MIN — GUILDA & PIX", text: `Quer jogar com a galera ou fortalecer o canal? Entre no Discord (!discord) ou mande uma mensagem na tela pelo LivePix (!pix)!` },
+  ];
+
+  return { commands, timers };
+}
+
+async function copyText(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(successMsg);
+  }
+}
+
+function renderBotKit(s) {
+  const cmdBox = document.getElementById("botCommandsList");
+  const timerBox = document.getElementById("botTimersList");
+  if (!cmdBox || !timerBox) return;
+  const { commands, timers } = buildBotKit(s);
+
+  cmdBox.innerHTML = "";
+  commands.forEach((c) => {
+    const row = document.createElement("div");
+    row.className = "cmd-row";
+    row.innerHTML = `
+      <div>
+        <div class="cmd-trigger">${VirtoozSync.escapeHtml(c.trigger)}</div>
+        <div class="cmd-body">${VirtoozSync.escapeHtml(c.text)}</div>
+      </div>
+      <button class="btn btn-ghost" style="flex:0 0 auto;">Copiar</button>
+    `;
+    row.querySelector("button").onclick = () => copyText(c.text, `Texto de ${c.trigger} copiado!`);
+    cmdBox.appendChild(row);
+  });
+
+  timerBox.innerHTML = "";
+  timers.forEach((t) => {
+    const row = document.createElement("div");
+    row.className = "cmd-row";
+    row.innerHTML = `
+      <div>
+        <div class="cmd-trigger">${VirtoozSync.escapeHtml(t.trigger)}</div>
+        <div class="cmd-body">${VirtoozSync.escapeHtml(t.text)}</div>
+      </div>
+      <button class="btn btn-ghost" style="flex:0 0 auto;">Copiar</button>
+    `;
+    row.querySelector("button").onclick = () => copyText(t.text, `${t.trigger} copiado!`);
+    timerBox.appendChild(row);
+  });
+}
+
+function buildBotExportText() {
+  const { commands, timers } = buildBotKit(appState || {});
+  const lines = [
+    "============================================================",
+    "  STREAMVIRTOOZ — KIT DE COMANDOS E TIMERS (TWITCH + YT)",
+    "============================================================",
+    "",
+    "--- COMANDOS ---",
+    ...commands.map((c) => `${c.trigger}\n  ${c.text}\n`),
+    "--- TIMERS AUTOMATICOS (minimo 5 linhas no chat) ---",
+    ...timers.map((t) => `[${t.trigger}]\n  ${t.text}\n`),
+  ];
+  return lines.join("\n");
+}
+
+document.getElementById("btnCopyAllCmds").onclick = () => {
+  copyText(buildBotExportText(), "Todos os comandos e timers copiados!");
+};
+
+document.getElementById("btnDownloadCmds").onclick = () => {
+  const blob = new Blob([buildBotExportText()], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Streamvirtooz_Comandos_Bot.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Arquivo Streamvirtooz_Comandos_Bot.txt baixado!");
+};
+
+document.getElementById("btnCopySsnCss").onclick = async () => {
+  const css = await fetch("/chat/social-stream-ninja-medieval.css").then((r) => r.text());
+  copyText(css, "CSS Medieval (Social Stream Ninja) copiado!");
+};
+
+document.getElementById("btnCopySeCss").onclick = async () => {
+  const css = await fetch("/chat/streamelements-medieval.css").then((r) => r.text());
+  copyText(css, "CSS Medieval (StreamElements) copiado!");
 };
 
 document.getElementById("btnFireAlert").onclick = async () => {

@@ -1,0 +1,100 @@
+/* ============================================================================
+   STREAMVIRTOOZ — TEMA MEDIEVAL RÚSTICO & LARANJA BRASA
+   Para: StreamElements Custom Chat Box (Twitch / YouTube)
+   Como usar: No StreamElements Overlay Editor → Widget de Chat → Custom CSS,
+   ou direto no campo "CSS Personalizado" da Fonte de Navegador no OBS.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: transparent !important;
+  overflow: hidden !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 6px;
+  gap: 8px;
+}
+
+.message-row {
+  background: linear-gradient(150deg, rgba(34, 24, 16, 0.93) 0%, rgba(17, 12, 9, 0.94) 100%) !important;
+  border: 1px solid rgba(200, 138, 59, 0.42) !important;
+  border-left: 4px solid #e85d1a !important;
+  padding: 9px 13px !important;
+  margin-bottom: 8px !important;
+  color: #f3e7d3 !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 138, 43, 0.14) !important;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  animation: seMedievalIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes seMedievalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.username {
+  font-family: 'Cinzel', 'Georgia', serif !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.06em !important;
+  color: #ff8a2b !important;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85) !important;
+}
+
+.badge {
+  height: 16px !important;
+  width: auto !important;
+  vertical-align: middle;
+}
+
+.user-message {
+  display: block;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+  color: #f3e7d3 !important;
+  word-break: break-word;
+}
+
+.emote {
+  max-height: 26px !important;
+  vertical-align: middle;
+}
+
+/* Destaque para mensagens de Moderador / Broadcaster */
+.message-row[data-sender-role="broadcaster"],
+.message-row[data-sender-role="moderator"] {
+  border-left-color: #c88a3b !important;
+  background: linear-gradient(150deg, rgba(48, 30, 18, 0.95) 0%, rgba(20, 13, 9, 0.96) 100%) !important;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+}

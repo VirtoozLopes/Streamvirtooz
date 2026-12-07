@@ -19,6 +19,7 @@
     <nav class="nav-tabs">
       <button class="nav-tab active" data-tab="live">Mesa ao Vivo</button>
       <button class="nav-tab" data-tab="ecan">Editor E-CAN</button>
+      <button class="nav-tab" data-tab="chat">Chat & Bot</button>
       <button class="nav-tab" data-tab="brand">Canal & Alertas</button>
       <button class="nav-tab" data-tab="preview">Preview & Checklist</button>
     </nav>
@@ -235,11 +236,67 @@
       </div>
     </section>
 
-    <!-- ==================== ABA 3: CANAL & ALERTAS ==================== -->
+    <!-- ==================== ABA 3: CHAT & BOT ==================== -->
+    <section class="tab-panel" id="tab-chat">
+      <div class="grid-main">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Kit de Comandos do Bot <span class="tag">TWITCH + YOUTUBE</span></div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnCopyAllCmds">Copiar Todos</button>
+                <button class="btn btn-ghost" id="btnDownloadCmds">Baixar .txt</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <p style="color:var(--text-muted);font-size:12.5px;margin-bottom:14px;">
+                Todos os textos abaixo são preenchidos automaticamente com seus dados salvos em <strong>Canal & Alertas</strong> e <strong>Editor E-CAN</strong>. Cole no <strong>StreamElements</strong> ou <strong>Nightbot</strong>.
+              </p>
+              <div id="botCommandsList"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Mensagens Automáticas (Timers) <span class="tag">15-25 MIN</span></div>
+            </div>
+            <div class="card-body">
+              <div id="botTimersList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Tema CSS Medieval do Chat <span class="tag">PRONTO NO OBS</span></div>
+            </div>
+            <div class="card-body">
+              <p style="color:var(--text-muted);font-size:12.5px;margin-bottom:12px;">
+                A fonte <strong>Chat Unificado (Social Stream / SE)</strong> no OBS já vem posicionada na cena de Bate-Papo e com o CSS do <strong>Social Stream Ninja</strong> aplicado automaticamente — basta colar a sua URL lá!
+              </p>
+              <div class="btn-row" style="margin-bottom:16px;">
+                <button class="btn btn-primary" id="btnCopySsnCss">Copiar CSS — Social Stream Ninja</button>
+                <button class="btn" id="btnCopySeCss">Copiar CSS — StreamElements</button>
+              </div>
+
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--bronze);margin-bottom:8px;letter-spacing:0.12em;">
+                PRÉVIA DO CHAT UNIFICADO MEDIEVAL (TWITCH + YOUTUBE + BOT + SUPERCHAT)
+              </div>
+              <div class="chat-preview-shell">
+                <iframe id="chatPreviewFrame" src="/overlays/chat-preview.html"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: CANAL & ALERTAS ==================== -->
     <section class="tab-panel" id="tab-brand">
       <div class="grid-2">
         <div class="card">
-          <div class="card-head"><div class="card-title">Identidade & Redes Sociais</div></div>
+          <div class="card-head"><div class="card-title">Identidade, Redes & Dados do Bot</div></div>
           <div class="card-body">
             <div class="inline-fields">
               <div class="field"><label>Nome Exibido</label><input type="text" id="chName" /></div>
@@ -253,9 +310,16 @@
               <div class="field"><label>Instagram</label><input type="text" id="chInstagram" /></div>
               <div class="field"><label>TikTok</label><input type="text" id="chTiktok" /></div>
             </div>
-            <div class="field"><label>Discord</label><input type="text" id="chDiscord" /></div>
+            <div class="inline-fields">
+              <div class="field"><label>Discord</label><input type="text" id="chDiscord" /></div>
+              <div class="field"><label>LivePix / PIX (!pix)</label><input type="text" id="chLivepix" /></div>
+            </div>
+            <div class="inline-fields">
+              <div class="field"><label>Horários das Lives (!horario)</label><input type="text" id="chSchedule" /></div>
+              <div class="field"><label>Resumo do Setup (!setup)</label><input type="text" id="chSetup" /></div>
+            </div>
             <div class="field"><label>Frases do Letreiro Inferior (Ticker — 1 por linha)</label><textarea id="chTicker" style="min-height:110px;"></textarea></div>
-            <button class="btn btn-primary" id="btnSaveChannel" style="width:100%;">Salvar em Todas as Cenas</button>
+            <button class="btn btn-primary" id="btnSaveChannel" style="width:100%;">Salvar em Todas as Cenas e Comandos</button>
           </div>
         </div>
 

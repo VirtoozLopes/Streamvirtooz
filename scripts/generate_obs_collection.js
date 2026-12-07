@@ -23,7 +23,7 @@ function uuid() {
   return crypto.randomUUID();
 }
 
-function makeBrowserSource(name, urlPath, shutdownWhenHidden = false) {
+function makeBrowserSource(name, urlPath, { shutdownWhenHidden = false, width = 1920, height = 1080, customCss = null, isFullUrl = false } = {}) {
   return {
     prev_ver: 503316480,
     name,
@@ -31,15 +31,15 @@ function makeBrowserSource(name, urlPath, shutdownWhenHidden = false) {
     id: "browser_source",
     versioned_id: "browser_source",
     settings: {
-      url: `${BASE_URL}${urlPath}`,
-      width: 1920,
-      height: 1080,
+      url: isFullUrl ? urlPath : `${BASE_URL}${urlPath}`,
+      width,
+      height,
       fps_custom: true,
       fps: 60,
       reroute_audio: false,
       restart_when_active: false,
       shutdown: shutdownWhenHidden,
-      css: "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+      css: customCss || "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
     },
     mixers: 255,
     sync: 0,
@@ -96,17 +96,25 @@ function makeSceneItem(sourceName, sourceUuid, id, { x = 0, y = 0, w = 1920, h =
 function buildCollection() {
   const stingerMainPath = toObsPath(path.join(ROOT, "assets", "transitions", "virtooz_stinger_main.webm"));
   const stingerEcanPath = toObsPath(path.join(ROOT, "assets", "transitions", "virtooz_stinger_ecan.webm"));
+  const ssnCssPath = path.join(ROOT, "chat", "social-stream-ninja-medieval.css");
+  const medievalChatCss = fs.existsSync(ssnCssPath) ? fs.readFileSync(ssnCssPath, "utf-8") : null;
 
   // Fontes compartilhadas (reaproveitadas entre cenas sem duplicar recursos)
-  const srcStarting = makeBrowserSource("Overlay - Começando em Breve", "/overlays/starting-soon.html", true);
-  const srcJustChat = makeBrowserSource("Overlay - Bate-Papo", "/overlays/just-chatting.html", false);
-  const srcGameplayHud = makeBrowserSource("Overlay - HUD Gameplay", "/overlays/gameplay-hud.html", false);
-  const srcEcanScene = makeBrowserSource("Overlay - Destaque E-CAN", "/overlays/ecan-showcase.html", false);
-  const srcBrb = makeBrowserSource("Overlay - Já Voltamos", "/overlays/brb.html", true);
-  const srcEnding = makeBrowserSource("Overlay - Encerramento", "/overlays/ending.html", true);
-  const srcPrivacy = makeBrowserSource("Overlay - Privacidade (Pânico)", "/overlays/privacy.html", false);
-  const srcEcanPopup = makeBrowserSource("Global - Card Pop-up E-CAN", "/overlays/ecan-popup.html", false);
-  const srcAlerts = makeBrowserSource("Global - Tarjas e Alertas", "/overlays/alerts-lowerthird.html", false);
+  const srcStarting = makeBrowserSource("Overlay - Começando em Breve", "/overlays/starting-soon.html", { shutdownWhenHidden: true });
+  const srcJustChat = makeBrowserSource("Overlay - Bate-Papo", "/overlays/just-chatting.html");
+  const srcGameplayHud = makeBrowserSource("Overlay - HUD Gameplay", "/overlays/gameplay-hud.html");
+  const srcEcanScene = makeBrowserSource("Overlay - Destaque E-CAN", "/overlays/ecan-showcase.html");
+  const srcBrb = makeBrowserSource("Overlay - Já Voltamos", "/overlays/brb.html", { shutdownWhenHidden: true });
+  const srcEnding = makeBrowserSource("Overlay - Encerramento", "/overlays/ending.html", { shutdownWhenHidden: true });
+  const srcPrivacy = makeBrowserSource("Overlay - Privacidade (Pânico)", "/overlays/privacy.html");
+  const srcEcanPopup = makeBrowserSource("Global - Card Pop-up E-CAN", "/overlays/ecan-popup.html");
+  const srcAlerts = makeBrowserSource("Global - Tarjas e Alertas", "/overlays/alerts-lowerthird.html");
+  // Chat Unificado (já vem com o CSS Medieval embutido — basta colar a URL do Social Stream Ninja!)
+  const srcUnifiedChat = makeBrowserSource("Chat Unificado (Social Stream / SE)", "/overlays/chat-preview.html", {
+    width: 476,
+    height: 540,
+    customCss: medievalChatCss,
+  });
 
   // Webcam (Windows DirectShow — o usuário só escolhe a câmera na lista na 1ª vez!)
   const srcWebcam = {
@@ -328,8 +336,10 @@ function buildCollection() {
     // Webcam atrás do overlay, encaixada EXATAMENTE na janela 1280x720 (left:56, top:126)
     makeSceneItem(srcWebcam.name, srcWebcam.uuid, 3, { x: 56, y: 126, w: 1280, h: 720, boundsType: 2 }),
     makeSceneItem(srcJustChat.name, srcJustChat.uuid, 4, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
-    makeSceneItem(srcEcanPopup.name, srcEcanPopup.uuid, 5, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
-    makeSceneItem(srcAlerts.name, srcAlerts.uuid, 6, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
+    // Chat Unificado posicionado exatamente na caixa lateral direita do Bate-Papo
+    makeSceneItem(srcUnifiedChat.name, srcUnifiedChat.uuid, 5, { x: 1378, y: 204, w: 476, h: 540, boundsType: 2 }),
+    makeSceneItem(srcEcanPopup.name, srcEcanPopup.uuid, 6, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
+    makeSceneItem(srcAlerts.name, srcAlerts.uuid, 7, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
   ]);
 
   const scene03 = makeScene("03 - Gameplay", [
@@ -340,8 +350,10 @@ function buildCollection() {
     // Webcam atrás do HUD, encaixada EXATAMENTE na moldura (left:36, top:822, 384x216)
     makeSceneItem(srcWebcam.name, srcWebcam.uuid, 5, { x: 36, y: 822, w: 384, h: 216, boundsType: 2 }),
     makeSceneItem(srcGameplayHud.name, srcGameplayHud.uuid, 6, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
-    makeSceneItem(srcEcanPopup.name, srcEcanPopup.uuid, 7, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
-    makeSceneItem(srcAlerts.name, srcAlerts.uuid, 8, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
+    // Chat opcional sobre a gameplay (oculto por padrão — basta clicar no olho no OBS para ligar!)
+    makeSceneItem(srcUnifiedChat.name, srcUnifiedChat.uuid, 7, { x: 1476, y: 92, w: 408, h: 460, boundsType: 2, visible: false }),
+    makeSceneItem(srcEcanPopup.name, srcEcanPopup.uuid, 8, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
+    makeSceneItem(srcAlerts.name, srcAlerts.uuid, 9, { x: 0, y: 0, w: 1920, h: 1080, locked: true }),
   ]);
 
   const scene04 = makeScene(
@@ -399,6 +411,7 @@ function buildCollection() {
       srcPrivacy,
       srcEcanPopup,
       srcAlerts,
+      srcUnifiedChat,
       srcWebcam,
       srcGameCapture,
       srcDisplayCapture,

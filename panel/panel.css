@@ -541,3 +541,45 @@ textarea { resize: vertical; min-height: 76px; }
   color: var(--amber-bright);
   margin-bottom: 16px;
 }
+
+.cmd-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 5px;
+  margin-bottom: 9px;
+}
+
+.cmd-trigger {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber-bright);
+  margin-bottom: 3px;
+}
+
+.cmd-body {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.chat-preview-shell {
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 80%, rgba(232, 93, 26, 0.12), #0f0a07 70%);
+}
+
+.chat-preview-shell iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

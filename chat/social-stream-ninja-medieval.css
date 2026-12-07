@@ -1,0 +1,138 @@
+/* ============================================================================
+   STREAMVIRTOOZ — TEMA MEDIEVAL RÚSTICO & LARANJA BRASA
+   Para: Social Stream Ninja (dock / overlay unificado Twitch + YouTube)
+   Como usar: No OBS, abra as propriedades da Fonte de Navegador do Social
+   Stream Ninja e cole TODO este CSS no campo "CSS Personalizado".
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --v-iron-dark: rgba(19, 13, 9, 0.90);
+  --v-iron-mid: rgba(32, 22, 15, 0.93);
+  --v-ember: #e85d1a;
+  --v-ember-bright: #ff8a2b;
+  --v-bronze: #c88a3b;
+  --v-bronze-border: rgba(200, 138, 59, 0.38);
+  --v-parchment: #f3e7d3;
+  --v-parchment-soft: #d9c7ad;
+}
+
+body,
+html {
+  background: transparent !important;
+  overflow: hidden !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
+
+/* Container de cada mensagem no Social Stream Ninja */
+.highlight-chat,
+.chat-line,
+.chat-message,
+div[data-msg-id] {
+  background: linear-gradient(145deg, var(--v-iron-mid) 0%, var(--v-iron-dark) 100%) !important;
+  border: 1px solid var(--v-bronze-border) !important;
+  border-left: 4px solid var(--v-ember) !important;
+  border-radius: 3px !important;
+  padding: 10px 14px !important;
+  margin: 0 0 9px 0 !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 138, 43, 0.14) !important;
+  color: var(--v-parchment) !important;
+  animation: virtoozChatIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+@keyframes virtoozChatIn {
+  0% {
+    opacity: 0;
+    transform: translateX(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Nome do usuário em Cinzel medieval */
+.hl-name,
+.name,
+.chat-name,
+.username {
+  font-family: 'Cinzel', 'Georgia', serif !important;
+  font-weight: 800 !important;
+  font-size: 14.5px !important;
+  letter-spacing: 0.06em !important;
+  color: var(--v-ember-bright) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85) !important;
+  margin-right: 6px !important;
+}
+
+/* Corpo da mensagem super legível em pergaminho claro */
+.hl-message,
+.message,
+.chat-text,
+.text {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+  color: var(--v-parchment) !important;
+  word-break: break-word !important;
+}
+
+/* Emotes e badges bem alinhados */
+.hl-badges img,
+.badges img,
+.source-icon {
+  height: 17px !important;
+  width: auto !important;
+  vertical-align: middle !important;
+  margin-right: 5px !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.hl-message img,
+.message img,
+.emote {
+  max-height: 26px !important;
+  vertical-align: middle !important;
+  margin: -2px 2px 0 !important;
+}
+
+/* Destaque para SuperChat / Doação / Apoio */
+.donation,
+.has-donation,
+.superchat,
+div[data-has-donation="true"] {
+  background: linear-gradient(135deg, rgba(179, 59, 12, 0.92) 0%, rgba(42, 20, 10, 0.96) 100%) !important;
+  border: 1px solid var(--v-ember-bright) !important;
+  border-left: 5px solid #ffd08a !important;
+  box-shadow: 0 10px 28px rgba(232, 93, 26, 0.35) !important;
+}
+
+.donation-amount,
+.hl-donation {
+  display: inline-block !important;
+  background: #ff8a2b !important;
+  color: #140b06 !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+  margin-left: 6px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Destaque para Moderador / Broadcaster */
+.is-mod,
+.is-host,
+div[data-mod="true"] {
+  border-left-color: var(--v-bronze) !important;
+}
+
+/* Remove barras de rolagem */
+::-webkit-scrollbar {
+  display: none !important;
+}

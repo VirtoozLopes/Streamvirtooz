@@ -31,7 +31,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Começando em Breve",
-      "uuid": "38fb4ff2-c0ba-49cc-8f56-e10be7fb8e21",
+      "uuid": "89db73bb-6809-47c0-9037-eca1156a035c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -65,7 +65,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Bate-Papo",
-      "uuid": "2c9910bb-20f0-431c-b8cb-1171d1a4f786",
+      "uuid": "3dd94144-ac2f-473f-8896-3a4a987f9d7a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -99,7 +99,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - HUD Gameplay",
-      "uuid": "77a67636-ac33-4234-a7a8-e7a51eb5fc3e",
+      "uuid": "406d7852-ab53-495a-a8ec-0af86e98bdee",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -133,7 +133,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Destaque E-CAN",
-      "uuid": "8cbab3c0-756c-431a-bc04-d812f8a9fe8a",
+      "uuid": "3d69a6b2-5e51-4b0c-97f1-770552b1c2f4",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -167,7 +167,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Já Voltamos",
-      "uuid": "27b3c6b7-c80b-4557-b129-3630e72fae6c",
+      "uuid": "be5c77d0-df52-4f40-b714-042824cbbb73",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -201,7 +201,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Encerramento",
-      "uuid": "3d53ddb1-b30f-4f2e-997e-d5ea33042e77",
+      "uuid": "606f08c7-907d-449b-852f-0d36107895c5",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -235,7 +235,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Privacidade (Pânico)",
-      "uuid": "7b56b1f4-927b-449e-8a45-45d055ac453d",
+      "uuid": "fdea0160-5627-41b8-bbe3-2699a3991aec",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -269,7 +269,7 @@
     {
       "prev_ver": 503316480,
       "name": "Global - Card Pop-up E-CAN",
-      "uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
+      "uuid": "c632f3b8-8dfd-4f15-a199-8496cf9851f2",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -303,7 +303,7 @@
     {
       "prev_ver": 503316480,
       "name": "Global - Tarjas e Alertas",
-      "uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+      "uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -336,8 +336,42 @@
     },
     {
       "prev_ver": 503316480,
+      "name": "Chat Unificado (Social Stream / SE)",
+      "uuid": "9fd06662-eaed-4960-a126-358fb3063e31",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3456/overlays/chat-preview.html",
+        "width": 476,
+        "height": 540,
+        "fps_custom": true,
+        "fps": 60,
+        "reroute_audio": false,
+        "restart_when_active": false,
+        "shutdown": false,
+        "css": "/* ============================================================================\n   STREAMVIRTOOZ — TEMA MEDIEVAL RÚSTICO & LARANJA BRASA\n   Para: Social Stream Ninja (dock / overlay unificado Twitch + YouTube)\n   Como usar: No OBS, abra as propriedades da Fonte de Navegador do Social\n   Stream Ninja e cole TODO este CSS no campo \"CSS Personalizado\".\n   ============================================================================ */\n\n@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');\n\n:root {\n  --v-iron-dark: rgba(19, 13, 9, 0.90);\n  --v-iron-mid: rgba(32, 22, 15, 0.93);\n  --v-ember: #e85d1a;\n  --v-ember-bright: #ff8a2b;\n  --v-bronze: #c88a3b;\n  --v-bronze-border: rgba(200, 138, 59, 0.38);\n  --v-parchment: #f3e7d3;\n  --v-parchment-soft: #d9c7ad;\n}\n\nbody,\nhtml {\n  background: transparent !important;\n  overflow: hidden !important;\n  font-family: 'Inter', 'Segoe UI', sans-serif !important;\n}\n\n/* Container de cada mensagem no Social Stream Ninja */\n.highlight-chat,\n.chat-line,\n.chat-message,\ndiv[data-msg-id] {\n  background: linear-gradient(145deg, var(--v-iron-mid) 0%, var(--v-iron-dark) 100%) !important;\n  border: 1px solid var(--v-bronze-border) !important;\n  border-left: 4px solid var(--v-ember) !important;\n  border-radius: 3px !important;\n  padding: 10px 14px !important;\n  margin: 0 0 9px 0 !important;\n  box-shadow:\n    0 8px 22px rgba(0, 0, 0, 0.55),\n    inset 0 1px 0 rgba(255, 138, 43, 0.14) !important;\n  color: var(--v-parchment) !important;\n  animation: virtoozChatIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;\n  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);\n}\n\n@keyframes virtoozChatIn {\n  0% {\n    opacity: 0;\n    transform: translateX(22px) scale(0.97);\n  }\n  100% {\n    opacity: 1;\n    transform: translateX(0) scale(1);\n  }\n}\n\n/* Nome do usuário em Cinzel medieval */\n.hl-name,\n.name,\n.chat-name,\n.username {\n  font-family: 'Cinzel', 'Georgia', serif !important;\n  font-weight: 800 !important;\n  font-size: 14.5px !important;\n  letter-spacing: 0.06em !important;\n  color: var(--v-ember-bright) !important;\n  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85) !important;\n  margin-right: 6px !important;\n}\n\n/* Corpo da mensagem super legível em pergaminho claro */\n.hl-message,\n.message,\n.chat-text,\n.text {\n  font-family: 'Inter', 'Segoe UI', sans-serif !important;\n  font-size: 14.5px !important;\n  font-weight: 500 !important;\n  line-height: 1.42 !important;\n  color: var(--v-parchment) !important;\n  word-break: break-word !important;\n}\n\n/* Emotes e badges bem alinhados */\n.hl-badges img,\n.badges img,\n.source-icon {\n  height: 17px !important;\n  width: auto !important;\n  vertical-align: middle !important;\n  margin-right: 5px !important;\n  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));\n}\n\n.hl-message img,\n.message img,\n.emote {\n  max-height: 26px !important;\n  vertical-align: middle !important;\n  margin: -2px 2px 0 !important;\n}\n\n/* Destaque para SuperChat / Doação / Apoio */\n.donation,\n.has-donation,\n.superchat,\ndiv[data-has-donation=\"true\"] {\n  background: linear-gradient(135deg, rgba(179, 59, 12, 0.92) 0%, rgba(42, 20, 10, 0.96) 100%) !important;\n  border: 1px solid var(--v-ember-bright) !important;\n  border-left: 5px solid #ffd08a !important;\n  box-shadow: 0 10px 28px rgba(232, 93, 26, 0.35) !important;\n}\n\n.donation-amount,\n.hl-donation {\n  display: inline-block !important;\n  background: #ff8a2b !important;\n  color: #140b06 !important;\n  font-family: 'Cinzel', serif !important;\n  font-weight: 800 !important;\n  font-size: 12px !important;\n  padding: 2px 8px !important;\n  margin-left: 6px !important;\n  letter-spacing: 0.08em !important;\n}\n\n/* Destaque para Moderador / Broadcaster */\n.is-mod,\n.is-host,\ndiv[data-mod=\"true\"] {\n  border-left-color: var(--v-bronze) !important;\n}\n\n/* Remove barras de rolagem */\n::-webkit-scrollbar {\n  display: none !important;\n}\n"
+      },
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 503316480,
       "name": "Webcam Virtooz",
-      "uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
+      "uuid": "6d5ceffa-660c-4f6f-b52b-275f2b7524cf",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -362,7 +396,7 @@
     {
       "prev_ver": 503316480,
       "name": "Captura de Jogo (Automática)",
-      "uuid": "ec749629-0c70-44eb-a6be-c1a4724c2f65",
+      "uuid": "ffe49e25-15e2-4225-a3f1-4f763432ee84",
       "id": "game_capture",
       "versioned_id": "game_capture",
       "settings": {
@@ -388,7 +422,7 @@
     {
       "prev_ver": 503316480,
       "name": "Captura de Tela (Reserva)",
-      "uuid": "22885470-0a45-4f04-8ce5-5f12d2f802e5",
+      "uuid": "22e0bc34-87c9-48d3-bb2c-0c60d3217e11",
       "id": "monitor_capture",
       "versioned_id": "monitor_capture",
       "settings": {
@@ -410,7 +444,7 @@
     {
       "prev_ver": 503316480,
       "name": "Microfone Virtooz",
-      "uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
+      "uuid": "3b38b55a-5761-42c9-b3d6-2b56a7a38235",
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "settings": {
@@ -431,7 +465,7 @@
         {
           "prev_ver": 503316480,
           "name": "1. Supressão de Ruído (IA RNNoise)",
-          "uuid": "0d495c96-c006-4cf6-a586-06e54cae2421",
+          "uuid": "d0fe0c03-0878-4a3a-b429-866647164be9",
           "id": "noise_suppress_filter_v2",
           "versioned_id": "noise_suppress_filter_v2",
           "settings": {
@@ -442,7 +476,7 @@
         {
           "prev_ver": 503316480,
           "name": "2. Noise Gate (Corta Silêncio)",
-          "uuid": "8b41e71a-332b-4cd3-b669-74bd60c8322d",
+          "uuid": "28f9496a-3ecf-4d8b-8cd7-6800306c0c34",
           "id": "noise_gate_filter",
           "versioned_id": "noise_gate_filter",
           "settings": {
@@ -457,7 +491,7 @@
         {
           "prev_ver": 503316480,
           "name": "3. Compressor (Voz Firme)",
-          "uuid": "02d340d0-e2e2-4df1-8d04-c3979376c715",
+          "uuid": "7e1a5886-2ffe-4ba7-beea-209a6562f012",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -472,7 +506,7 @@
         {
           "prev_ver": 503316480,
           "name": "4. Limitador (Anti-Estouro)",
-          "uuid": "be14f355-a8bd-4dbd-8432-b0db2c743c20",
+          "uuid": "797bdf1a-9e03-44f2-9a6b-9c66d57b7e00",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -487,7 +521,7 @@
     {
       "prev_ver": 503316480,
       "name": "Áudio do Jogo / PC",
-      "uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+      "uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
       "id": "wasapi_output_capture",
       "versioned_id": "wasapi_output_capture",
       "settings": {
@@ -509,7 +543,7 @@
     {
       "prev_ver": 503316480,
       "name": "01 - Começando em Breve",
-      "uuid": "f92f82b7-a243-42c0-8084-de89e180e5e8",
+      "uuid": "b997346e-fa37-4ee6-bf7e-9694473bcf26",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -518,7 +552,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -573,7 +607,7 @@
           },
           {
             "name": "Overlay - Começando em Breve",
-            "source_uuid": "38fb4ff2-c0ba-49cc-8f56-e10be7fb8e21",
+            "source_uuid": "89db73bb-6809-47c0-9037-eca1156a035c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -628,7 +662,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+            "source_uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -699,16 +733,16 @@
     {
       "prev_ver": 503316480,
       "name": "02 - Bate-Papo (Just Chatting)",
-      "uuid": "61bf7b01-f855-4adb-a1b1-ea536a24d1e6",
+      "uuid": "8a8a25ac-5c36-4561-b8fa-ff750d60c0ce",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
-        "id_counter": 7,
+        "id_counter": 8,
         "custom_size": false,
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -763,7 +797,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
+            "source_uuid": "3b38b55a-5761-42c9-b3d6-2b56a7a38235",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -818,7 +852,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
+            "source_uuid": "6d5ceffa-660c-4f6f-b52b-275f2b7524cf",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -873,7 +907,7 @@
           },
           {
             "name": "Overlay - Bate-Papo",
-            "source_uuid": "2c9910bb-20f0-431c-b8cb-1171d1a4f786",
+            "source_uuid": "3dd94144-ac2f-473f-8896-3a4a987f9d7a",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -927,8 +961,63 @@
             "private_settings": {}
           },
           {
+            "name": "Chat Unificado (Social Stream / SE)",
+            "source_uuid": "9fd06662-eaed-4960-a126-358fb3063e31",
+            "visible": true,
+            "locked": false,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1920,
+              "y": 1080
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 5,
+            "group_item_backup": false,
+            "pos": {
+              "x": 1378,
+              "y": 204
+            },
+            "pos_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 476,
+              "y": 540
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
             "name": "Global - Card Pop-up E-CAN",
-            "source_uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
+            "source_uuid": "c632f3b8-8dfd-4f15-a199-8496cf9851f2",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -944,7 +1033,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 5,
+            "id": 6,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -983,7 +1072,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+            "source_uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -999,7 +1088,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 6,
+            "id": 7,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -1054,16 +1143,16 @@
     {
       "prev_ver": 503316480,
       "name": "03 - Gameplay",
-      "uuid": "67398f60-d07a-42f8-8778-06bb2d00e2d7",
+      "uuid": "7c0a94fc-8d4a-4e4f-8e7d-4cbc0c8483a6",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
-        "id_counter": 9,
+        "id_counter": 10,
         "custom_size": false,
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1118,7 +1207,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
+            "source_uuid": "3b38b55a-5761-42c9-b3d6-2b56a7a38235",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1173,7 +1262,7 @@
           },
           {
             "name": "Captura de Tela (Reserva)",
-            "source_uuid": "22885470-0a45-4f04-8ce5-5f12d2f802e5",
+            "source_uuid": "22e0bc34-87c9-48d3-bb2c-0c60d3217e11",
             "visible": false,
             "locked": false,
             "rot": 0,
@@ -1228,7 +1317,7 @@
           },
           {
             "name": "Captura de Jogo (Automática)",
-            "source_uuid": "ec749629-0c70-44eb-a6be-c1a4724c2f65",
+            "source_uuid": "ffe49e25-15e2-4225-a3f1-4f763432ee84",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1283,7 +1372,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
+            "source_uuid": "6d5ceffa-660c-4f6f-b52b-275f2b7524cf",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1338,7 +1427,7 @@
           },
           {
             "name": "Overlay - HUD Gameplay",
-            "source_uuid": "77a67636-ac33-4234-a7a8-e7a51eb5fc3e",
+            "source_uuid": "406d7852-ab53-495a-a8ec-0af86e98bdee",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1392,8 +1481,63 @@
             "private_settings": {}
           },
           {
+            "name": "Chat Unificado (Social Stream / SE)",
+            "source_uuid": "9fd06662-eaed-4960-a126-358fb3063e31",
+            "visible": false,
+            "locked": false,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1920,
+              "y": 1080
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 7,
+            "group_item_backup": false,
+            "pos": {
+              "x": 1476,
+              "y": 92
+            },
+            "pos_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 408,
+              "y": 460
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
             "name": "Global - Card Pop-up E-CAN",
-            "source_uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
+            "source_uuid": "c632f3b8-8dfd-4f15-a199-8496cf9851f2",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1409,7 +1553,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 7,
+            "id": 8,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -1448,7 +1592,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+            "source_uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1464,7 +1608,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 8,
+            "id": 9,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -1519,7 +1663,7 @@
     {
       "prev_ver": 503316480,
       "name": "04 - Destaque E-CAN",
-      "uuid": "98582ad6-f08a-47e7-85b4-b601e44e8c88",
+      "uuid": "8891f686-8e76-42d9-8a3b-bcf1196338ea",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1528,7 +1672,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1583,7 +1727,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
+            "source_uuid": "3b38b55a-5761-42c9-b3d6-2b56a7a38235",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1638,7 +1782,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
+            "source_uuid": "6d5ceffa-660c-4f6f-b52b-275f2b7524cf",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1693,7 +1837,7 @@
           },
           {
             "name": "Overlay - Destaque E-CAN",
-            "source_uuid": "8cbab3c0-756c-431a-bc04-d812f8a9fe8a",
+            "source_uuid": "3d69a6b2-5e51-4b0c-97f1-770552b1c2f4",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1748,7 +1892,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+            "source_uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1822,7 +1966,7 @@
     {
       "prev_ver": 503316480,
       "name": "05 - Já Voltamos (BRB)",
-      "uuid": "41880448-861b-4e3b-a227-2f6ea2a4365f",
+      "uuid": "eba2d5c3-2efa-4009-8b68-58ccc4812c25",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1831,7 +1975,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1886,7 +2030,7 @@
           },
           {
             "name": "Overlay - Já Voltamos",
-            "source_uuid": "27b3c6b7-c80b-4557-b129-3630e72fae6c",
+            "source_uuid": "be5c77d0-df52-4f40-b714-042824cbbb73",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1941,7 +2085,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
+            "source_uuid": "2dfe1a74-1e63-443a-9a0b-6ca87465569b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2012,7 +2156,7 @@
     {
       "prev_ver": 503316480,
       "name": "06 - Encerramento",
-      "uuid": "6cc6d3b5-fb15-4e09-b8d9-b4863e170d63",
+      "uuid": "3a97e38e-f0d1-45fa-a424-d24de12422ee",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2021,7 +2165,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
+            "source_uuid": "e979e46b-c12f-4268-8508-831fc9fc4150",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -2076,7 +2220,7 @@
           },
           {
             "name": "Overlay - Encerramento",
-            "source_uuid": "3d53ddb1-b30f-4f2e-997e-d5ea33042e77",
+            "source_uuid": "606f08c7-907d-449b-852f-0d36107895c5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2147,7 +2291,7 @@
     {
       "prev_ver": 503316480,
       "name": "99 - PRIVACIDADE (Pânico)",
-      "uuid": "6fce34dc-d1fb-45a2-858c-e48e43684ed5",
+      "uuid": "4fb7ac1c-8e4f-4a1e-9d03-31a58f9f4394",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2156,7 +2300,7 @@
         "items": [
           {
             "name": "Overlay - Privacidade (Pânico)",
-            "source_uuid": "7b56b1f4-927b-449e-8a45-45d055ac453d",
+            "source_uuid": "fdea0160-5627-41b8-bbe3-2699a3991aec",
             "visible": true,
             "locked": true,
             "rot": 0,
