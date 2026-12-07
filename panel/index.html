@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streamvirtooz — Painel de Direção</title>
+  <link rel="stylesheet" href="/panel/panel.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+      <div>
+        <h1>STREAMVIRTOOZ</h1>
+        <span>PAINEL DE DIREÇÃO // MESA DE CORTE</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="live">Mesa ao Vivo</button>
+      <button class="nav-tab" data-tab="ecan">Editor E-CAN</button>
+      <button class="nav-tab" data-tab="brand">Canal & Alertas</button>
+      <button class="nav-tab" data-tab="preview">Preview & Checklist</button>
+    </nav>
+
+    <div class="header-status">
+      <div class="status-chip" id="serverChip"><span class="status-dot"></span><span>Servidor</span></div>
+      <div class="status-chip" id="obsChip"><span class="status-dot"></span><span id="obsStatusText">OBS Desconectado</span></div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== ABA 1: MESA AO VIVO ==================== -->
+    <section class="tab-panel active" id="tab-live">
+      <div class="grid-main">
+        <!-- Coluna Esquerda: OBS Stream Deck + E-CAN ao vivo -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Mesa de Cenas OBS <span class="tag">STREAM DECK</span></div>
+              <button class="btn btn-ghost" id="btnToggleObsCfg">Config OBS WebSocket</button>
+            </div>
+            <div class="card-body">
+              <div id="obsConfigBox" style="display:none; margin-bottom:16px; padding:14px; background:var(--bg); border:1px solid var(--border); border-radius:6px;">
+                <div class="inline-fields">
+                  <div class="field"><label>Host OBS</label><input type="text" id="obsHost" value="127.0.0.1" /></div>
+                  <div class="field"><label>Porta (padrão 4455)</label><input type="number" id="obsPort" value="4455" /></div>
+                </div>
+                <div class="field"><label>Senha do OBS WebSocket (Ferramentas → Configurações do Servidor WebSocket)</label><input type="password" id="obsPassword" placeholder="Deixe vazio se sem autenticação" /></div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="btnConnectObs">Conectar ao OBS</button>
+                  <button class="btn btn-ghost" id="btnDisconnectObs">Desconectar</button>
+                </div>
+              </div>
+
+              <div class="deck-grid" id="sceneDeck"></div>
+
+              <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+              <div class="btn-row">
+                <button class="btn" id="btnMuteMic">Mutar Microfone</button>
+                <button class="btn" id="btnSaveReplay">Salvar Corte (Replay)</button>
+                <button class="btn" id="btnToggleRecord">Iniciar/Parar Gravação</button>
+                <button class="btn btn-danger" id="btnPanic" style="margin-left:auto;">BOTÃO PÂNICO (Privacidade + Mute)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Espaço E-CAN ao Vivo <span class="tag">OVERLAY + CENA</span></div>
+              <button class="toggle-btn" id="btnToggleEcanPopup">POP-UP: OFF</button>
+            </div>
+            <div class="card-body">
+              <div class="slide-thumb-strip" id="liveEcanThumbs"></div>
+              <div class="btn-row">
+                <button class="btn" id="btnEcanPrev">◀ Slide Anterior</button>
+                <button class="btn" id="btnEcanNext">Próximo Slide ▶</button>
+                <button class="btn btn-primary" id="btnEcanPopupQuick">Mostrar / Esconder Card na Gameplay</button>
+                <button class="toggle-btn" id="btnEcanAuto" style="margin-left:auto;">AUTO-GIRAR: OFF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Timers, Tarjas e HUD -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Contagem Regressiva <span class="tag">ABERTURA & BRB</span></div>
+            </div>
+            <div class="card-body">
+              <div class="inline-fields" style="align-items:center;margin-bottom:14px;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">COMEÇANDO EM BREVE</div>
+                  <div class="timer-readout" id="panelStartTimer">05:00</div>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="btnStartTimer">Iniciar</button>
+                  <button class="btn" id="btnPauseTimer">Pausar</button>
+                  <button class="btn btn-ghost" data-set-start="180">3m</button>
+                  <button class="btn btn-ghost" data-set-start="300">5m</button>
+                  <button class="btn btn-ghost" data-set-start="600">10m</button>
+                </div>
+              </div>
+
+              <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+
+              <div class="inline-fields" style="align-items:center;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">INTERVALO (BRB)</div>
+                  <div class="timer-readout" id="panelBrbTimer" style="font-size:28px;">03:00</div>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="btnStartBrb">Iniciar</button>
+                  <button class="btn" id="btnPauseBrb">Pausar</button>
+                  <button class="btn btn-ghost" data-set-brb="180">3m</button>
+                  <button class="btn btn-ghost" data-set-brb="300">5m</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Tarja Animada (Lower Third)</div>
+              <button class="toggle-btn" id="btnToggleLT">TARJA: OFF</button>
+            </div>
+            <div class="card-body">
+              <div class="inline-fields">
+                <div class="field"><label>Etiqueta Superior</label><input type="text" id="ltEyebrow" /></div>
+                <div class="field"><label>Título Principal</label><input type="text" id="ltTitle" /></div>
+              </div>
+              <div class="field"><label>Subtítulo / Chamada</label><input type="text" id="ltSubtitle" /></div>
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button class="btn btn-primary" id="btnShowLT8s">Exibir por 8s</button>
+                <button class="btn" id="btnSaveLT">Atualizar Texto</button>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-ghost" data-preset-lt="socials">Preset: Redes Sociais</button>
+                <button class="btn btn-ghost" data-preset-lt="ecan">Preset: Conheça o E-CAN</button>
+                <button class="btn btn-ghost" data-preset-lt="multistream">Preset: Twitch & YouTube</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">HUD Gameplay & Meta</div>
+            </div>
+            <div class="card-body">
+              <div class="inline-fields">
+                <div class="field"><label>Jogo / Tema Atual</label><input type="text" id="inCurrentGame" /></div>
+                <div class="field"><label>Título da Live</label><input type="text" id="inStreamTitle" /></div>
+              </div>
+              <div class="inline-fields">
+                <div class="field"><label>Texto da Meta</label><input type="text" id="inGoalLabel" /></div>
+                <div class="field">
+                  <label>Progresso (Atual / Alvo)</label>
+                  <div style="display:flex;gap:8px;">
+                    <input type="number" id="inGoalCurrent" />
+                    <input type="number" id="inGoalTarget" />
+                    <button class="btn btn-primary" id="btnGoalPlus1">+1</button>
+                  </div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <span>Barra Superior na Gameplay</span>
+                <button class="toggle-btn" id="btnToggleTopBar">ON</button>
+              </div>
+              <div class="toggle-row">
+                <span>Moldura da Webcam na Gameplay</span>
+                <button class="toggle-btn" id="btnToggleCamFrame">ON</button>
+              </div>
+              <button class="btn btn-primary" id="btnSaveLiveHud" style="width:100%;">Aplicar no HUD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: EDITOR E-CAN ==================== -->
+    <section class="tab-panel" id="tab-ecan">
+      <div class="grid-main">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Slides do Espaço E-CAN</div>
+            <button class="btn btn-primary" id="btnAddSlide">+ Novo Slide</button>
+          </div>
+          <div class="card-body">
+            <div class="slide-thumb-strip" id="editorEcanThumbs"></div>
+
+            <div class="inline-fields">
+              <div class="field"><label>Badge / Número</label><input type="text" id="edBadge" /></div>
+              <div class="field"><label>Título do Slide</label><input type="text" id="edTitle" /></div>
+            </div>
+            <div class="field"><label>Subtítulo / Descrição</label><textarea id="edSubtitle"></textarea></div>
+            <div class="field"><label>Tópicos (1 por linha, até 3 recomendados)</label><textarea id="edBullets"></textarea></div>
+            <div class="field"><label>Chamada para Ação (CTA)</label><input type="text" id="edCta" /></div>
+
+            <div class="field">
+              <label>Imagem do Slide (Suba do PC ou escolha da galeria)</label>
+              <div class="btn-row">
+                <input type="text" id="edImage" style="flex:1;" />
+                <label class="btn btn-primary" style="cursor:pointer;">
+                  Enviar Imagem do PC
+                  <input type="file" id="edImageUpload" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:14px;">
+              <button class="btn btn-primary" id="btnSaveSlide">Salvar Slide no OBS</button>
+              <button class="btn btn-danger" id="btnDeleteSlide" style="margin-left:auto;">Remover Slide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">QR Code & Rotação Automática</div>
+          </div>
+          <div class="card-body">
+            <div class="field"><label>Link do QR Code (E-CAN / Site / Loja / Canal)</label><input type="text" id="edQrUrl" placeholder="https://..." /></div>
+            <div class="field"><label>Legenda abaixo do QR Code</label><input type="text" id="edQrLabel" placeholder="ACESSE AGORA" /></div>
+            <div class="field"><label>Intervalo de troca automática (segundos)</label><input type="number" id="edRotateSec" min="4" max="120" /></div>
+            <button class="btn btn-primary" id="btnSaveEcanGlobal" style="width:100%;margin-bottom:18px;">Salvar Configurações do E-CAN</button>
+
+            <div style="text-align:center;padding:18px;background:var(--bg);border:1px solid var(--border);border-radius:6px;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:10px;">PRÉVIA DO QR CODE (100% OFFLINE)</div>
+              <div id="panelQrPreview" style="display:inline-block;background:#fff;padding:10px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: CANAL & ALERTAS ==================== -->
+    <section class="tab-panel" id="tab-brand">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Identidade & Redes Sociais</div></div>
+          <div class="card-body">
+            <div class="inline-fields">
+              <div class="field"><label>Nome Exibido</label><input type="text" id="chName" /></div>
+              <div class="field"><label>Subtítulo / Tagline</label><input type="text" id="chTagline" /></div>
+            </div>
+            <div class="inline-fields">
+              <div class="field"><label>Twitch</label><input type="text" id="chTwitch" /></div>
+              <div class="field"><label>YouTube</label><input type="text" id="chYoutube" /></div>
+            </div>
+            <div class="inline-fields">
+              <div class="field"><label>Instagram</label><input type="text" id="chInstagram" /></div>
+              <div class="field"><label>TikTok</label><input type="text" id="chTiktok" /></div>
+            </div>
+            <div class="field"><label>Discord</label><input type="text" id="chDiscord" /></div>
+            <div class="field"><label>Frases do Letreiro Inferior (Ticker — 1 por linha)</label><textarea id="chTicker" style="min-height:110px;"></textarea></div>
+            <button class="btn btn-primary" id="btnSaveChannel" style="width:100%;">Salvar em Todas as Cenas</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Disparador de Alertas Animados</div></div>
+          <div class="card-body">
+            <div class="inline-fields">
+              <div class="field">
+                <label>Tipo de Alerta</label>
+                <select id="alType">
+                  <option value="follow">Novo Seguidor (★)</option>
+                  <option value="sub">Novo Inscrito / Sub (◆)</option>
+                  <option value="pix">Apoio / LivePix (R$)</option>
+                  <option value="raid">Raid Chegando (⚡)</option>
+                  <option value="ecan">Aviso E-CAN (!)</option>
+                </select>
+              </div>
+              <div class="field"><label>Valor (Opcional — ex: R$ 20,00)</label><input type="text" id="alAmount" placeholder="R$ 20,00" /></div>
+            </div>
+            <div class="field"><label>Nome do Viewer / Título</label><input type="text" id="alUser" value="JogadorPro" /></div>
+            <div class="field"><label>Mensagem</label><input type="text" id="alMessage" value="acabou de seguir o Virtooz!" /></div>
+            <button class="btn btn-primary" id="btnFireAlert" style="width:100%;margin-bottom:14px;">Disparar Alerta na Tela do OBS</button>
+            <p style="color:var(--text-muted);font-size:12.5px;">
+              Dica: para alertas automáticos da Twitch/YouTube/PIX, você também pode adicionar a URL do <strong>LivePix</strong> ou <strong>StreamElements</strong> na cena de Gameplay — o nosso sistema já funciona junto sem conflito.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: PREVIEW & CHECKLIST ==================== -->
+    <section class="tab-panel" id="tab-preview">
+      <div class="lan-banner" id="lanInfo">Carregando endereço de rede Wi-Fi para controlar pelo celular/tablet...</div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">Checklist Pré-Live do Operador</div></div>
+        <div class="card-body" id="checklistContainer"></div>
+      </div>
+
+      <div class="preview-grid" id="previewGrid">
+        <div class="preview-box">
+          <div class="preview-head"><span>01 — COMEÇANDO EM BREVE</span><a href="/overlays/starting-soon.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/starting-soon.html"></iframe></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-head"><span>02 — BATE-PAPO (JUST CHATTING)</span><a href="/overlays/just-chatting.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/just-chatting.html"></iframe></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-head"><span>03 — HUD GAMEPLAY (TRANSPARENTE)</span><a href="/overlays/gameplay-hud.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/gameplay-hud.html"></iframe></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-head"><span>04 — DESTAQUE E-CAN</span><a href="/overlays/ecan-showcase.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/ecan-showcase.html"></iframe></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-head"><span>05 — JÁ VOLTAMOS (BRB)</span><a href="/overlays/brb.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/brb.html"></iframe></div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-head"><span>06 — ENCERRAMENTO</span><a href="/overlays/ending.html" target="_blank" style="color:var(--amber);">Abrir 1080p ↗</a></div>
+          <div class="preview-frame-wrap"><iframe data-src="/overlays/ending.html"></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script src="/overlays/shared/qrcode.js"></script>
+  <script src="/panel/panel.js"></script>
+</body>
+</html>

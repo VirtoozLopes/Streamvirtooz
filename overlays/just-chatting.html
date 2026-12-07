@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Bate-Papo (Just Chatting)</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    /* Layout com janela recortada para Webcam 1280x720 usando bordas sólidas/escurecidas ao redor */
+    .jc-root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+
+    /* Fundo mascarado ao redor da área da webcam (left: 56px, top: 126px, width: 1280px, height: 720px)
+       para que a webcam fique ATRÁS desta fonte Browser Source no OBS sem tampar nada! */
+    .bg-mask-top {
+      position: absolute;
+      left: 0; top: 0; right: 0; height: 126px;
+      background: linear-gradient(180deg, #0b0d10 0%, #101318 100%);
+    }
+    .bg-mask-bottom {
+      position: absolute;
+      left: 0; bottom: 0; right: 0; height: 234px;
+      background: linear-gradient(180deg, #101318 0%, #0b0d10 100%);
+    }
+    .bg-mask-left {
+      position: absolute;
+      left: 0; top: 126px; width: 56px; height: 720px;
+      background: #0e1116;
+    }
+    .bg-mask-right {
+      position: absolute;
+      left: 1336px; top: 126px; right: 0; height: 720px;
+      background: linear-gradient(135deg, #0f1217 0%, #0b0d10 100%);
+    }
+
+    /* Barra superior */
+    .top-header {
+      position: absolute;
+      top: 0; left: 56px; right: 56px; height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-group img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.18em;
+      margin-top: 4px;
+    }
+
+    .topic-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topic-text {
+      text-align: right;
+    }
+
+    .topic-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate);
+      letter-spacing: 0.18em;
+    }
+
+    .topic-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      color: var(--titanium);
+    }
+
+    /* Moldura exata ao redor da Webcam 1280x720 */
+    .cam-frame {
+      position: absolute;
+      left: 56px;
+      top: 126px;
+      width: 1280px;
+      height: 720px;
+      border: 2px solid var(--hairline-strong);
+      pointer-events: none;
+    }
+
+    .cam-frame::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 240px;
+      height: 4px;
+      background: var(--amber);
+    }
+
+    .cam-badge-bottom {
+      position: absolute;
+      left: 56px;
+      top: 862px;
+      width: 1280px;
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .stream-title-block .title-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      color: var(--titanium);
+      margin-top: 4px;
+    }
+
+    .goal-card {
+      min-width: 340px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline);
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-deep), var(--amber-bright));
+      transition: width 0.5s var(--ease-out-expo);
+    }
+
+    /* Painel lateral direito (Chat + Bloco de Redes / E-CAN) */
+    .sidebar {
+      position: absolute;
+      left: 1368px;
+      top: 148px;
+      width: 496px;
+      height: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chat-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      height: 46px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-head-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      color: var(--titanium);
+    }
+
+    .chat-slot {
+      flex: 1;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      color: var(--slate);
+      font-size: 13px;
+    }
+
+    .chat-hint {
+      border-left: 2px solid rgba(245, 166, 35, 0.45);
+      padding-left: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+
+    .ecan-mini-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ecan-mini-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ecan-mini-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      margin: 4px 0;
+      color: var(--titanium);
+    }
+
+    .ecan-mini-sub {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--titanium-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="jc-root">
+    <!-- Fundo em volta da janela da webcam -->
+    <div class="bg-mask-top"></div>
+    <div class="bg-mask-bottom"></div>
+    <div class="bg-mask-left"></div>
+    <div class="bg-mask-right"></div>
+
+    <header class="top-header">
+      <div class="brand-group">
+        <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+        <div>
+          <div class="brand-title" id="brandName">VIRTOOZ</div>
+          <div class="brand-sub" id="brandTagline">GAMEPLAY AO VIVO • TWITCH & YOUTUBE</div>
+        </div>
+      </div>
+
+      <div class="topic-block">
+        <div class="topic-text">
+          <div class="topic-label">NO AR AGORA</div>
+          <div class="topic-value" id="currentGame">BATE-PAPO COM O CHAT</div>
+        </div>
+        <span class="live-tag"><span class="dot"></span>AO VIVO</span>
+      </div>
+    </header>
+
+    <div class="cam-frame"></div>
+
+    <section class="surface-panel accent-rail cam-badge-bottom">
+      <div class="stream-title-block">
+        <div class="eyebrow">TRANSMISSÃO SIMULTÂNEA // TWITCH & YOUTUBE</div>
+        <div class="title-val" id="streamTitle">Cola no chat! Live simultânea na Twitch e YouTube</div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-top">
+          <span style="color:var(--amber);font-weight:700;" id="goalLabel">META DE SEGUIDORES</span>
+          <span id="goalNumbers">120 / 250</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" id="goalBar" style="width:48%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="surface-panel chat-box">
+        <div class="panel-head">
+          <span class="panel-head-title">CHAT AO VIVO</span>
+          <div class="platform-badges" style="gap:6px;">
+            <span class="plat-dot-twitch"></span>
+            <span class="plat-dot-yt"></span>
+          </div>
+        </div>
+        <div class="chat-slot">
+          <div class="chat-hint">
+            ESPAÇO RESERVADO PARA O WIDGET DE CHAT UNIFICADO<br />
+            (Social Stream Ninja / Casterlabs / StreamElements)
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-panel surface-chamfer-sm accent-rail ecan-mini-card">
+        <div class="ecan-mini-info">
+          <div class="eyebrow">ESPAÇO E-CAN</div>
+          <div class="ecan-mini-title" id="ecanTitle">CONHEÇA O E-CAN</div>
+          <div class="ecan-mini-sub" id="ecanCta">Digite !ecan no chat ou escaneie o QR Code</div>
+        </div>
+        <div class="qr-box" style="padding:7px;">
+          <div id="qrTarget"></div>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="ticker-bar">
+      <div class="ticker-brand">VIRTOOZ</div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script src="/overlays/shared/qrcode.js"></script>
+  <script>
+    let lastQr = "";
+    VirtoozSync.onState((s) => {
+      document.getElementById("brandName").textContent = s.channel.name;
+      document.getElementById("brandTagline").textContent = s.channel.tagline;
+      document.getElementById("currentGame").textContent = s.live.currentGame;
+      document.getElementById("streamTitle").textContent = s.live.streamTitle;
+      document.getElementById("goalLabel").textContent = s.live.goalLabel;
+      const cur = Number(s.live.goalCurrent || 0);
+      const tgt = Math.max(1, Number(s.live.goalTarget || 100));
+      document.getElementById("goalNumbers").textContent = `${cur} / ${tgt}`;
+      document.getElementById("goalBar").style.width = `${Math.min(100, (cur / tgt) * 100)}%`;
+      document.getElementById("tickerTrack").innerHTML = VirtoozSync.buildTickerHTML(s.live.tickerItems);
+
+      const slides = s.ecan.slides || [];
+      const active = slides[s.ecan.activeSlide] || slides[0];
+      if (active) {
+        document.getElementById("ecanTitle").textContent = active.title;
+        document.getElementById("ecanCta").textContent = active.cta;
+      }
+      if (s.ecan.qrUrl !== lastQr) {
+        lastQr = s.ecan.qrUrl;
+        document.getElementById("qrTarget").innerHTML = VirtoozQR.renderSvg(s.ecan.qrUrl, 96);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "channel": {
+    "name": "VIRTOOZ",
+    "tagline": "GAMEPLAY AO VIVO • TWITCH & YOUTUBE",
+    "twitch": "twitch.tv/virtooz",
+    "youtube": "youtube.com/@virtooz",
+    "instagram": "@virtooz",
+    "tiktok": "@virtooz",
+    "discord": "discord.gg/virtooz"
+  },
+  "live": {
+    "currentGame": "GAMEPLAY COMPETITIVA",
+    "streamTitle": "Cola no chat! Live simultânea na Twitch e YouTube",
+    "tickerItems": [
+      "AO VIVO NA TWITCH & YOUTUBE — SIGA @VIRTOOZ",
+      "CONHEÇA O ESPAÇO E-CAN — ESCANEIE O QR CODE OU DIGITE !ECAN NO CHAT",
+      "DEIXE O LIKE E ATIVE AS NOTIFICAÇÕES PARA NÃO PERDER NENHUMA LIVE",
+      "CLIPES E MELHORES MOMENTOS TODOS OS DIAS NO TIKTOK E REELS"
+    ],
+    "goalLabel": "META DE SEGUIDORES",
+    "goalCurrent": 120,
+    "goalTarget": 250,
+    "showTopBar": true,
+    "showWebcamFrame": true
+  },
+  "timer": {
+    "durationSeconds": 300,
+    "remainingSeconds": 300,
+    "running": false,
+    "endTimestamp": null,
+    "brbDurationSeconds": 180,
+    "brbRemainingSeconds": 180,
+    "brbRunning": false,
+    "brbEndTimestamp": null
+  },
+  "ecan": {
+    "popupVisible": false,
+    "activeSlide": 0,
+    "autoRotate": false,
+    "rotateIntervalSec": 12,
+    "qrUrl": "https://twitch.tv/virtooz",
+    "qrLabel": "ACESSE AGORA",
+    "slides": [
+      {
+        "id": "ecan-1",
+        "badge": "DESTAQUE E-CAN • 01",
+        "title": "CONHEÇA O E-CAN",
+        "subtitle": "Espaço dedicado na live do Virtooz para apresentar novidades, projetos e destaques especiais.",
+        "bullets": [
+          "Apresentação visual limpa e profissional ao vivo",
+          "Troque imagens, textos e QR Code em 1 clique no Painel",
+          "Aparece como card sobreposto na gameplay ou em tela cheia"
+        ],
+        "cta": "Digite !ecan no chat ou aponte a câmera para o QR Code",
+        "image": "/assets/ecan/ecan_card_1.jpg"
+      },
+      {
+        "id": "ecan-2",
+        "badge": "DIFERENCIAIS • 02",
+        "title": "PERFORMANCE & QUALIDADE",
+        "subtitle": "Mostre os principais pontos fortes, recursos ou benefícios com clareza para quem assiste.",
+        "bullets": [
+          "Visual de broadcast que chama atenção sem poluir a tela",
+          "Ideal para explicar detalhes, planos, eventos ou parceiros",
+          "Edite cada tópico ao vivo sem precisar fechar o OBS"
+        ],
+        "cta": "Fale com a gente no chat para saber mais detalhes",
+        "image": "/assets/ecan/ecan_card_2.jpg"
+      },
+      {
+        "id": "ecan-3",
+        "badge": "COMUNIDADE • 03",
+        "title": "FAÇA PARTE DA COMUNIDADE",
+        "subtitle": "Acompanhe as lives do Virtooz na Twitch e no YouTube e participe das novidades do E-CAN.",
+        "bullets": [
+          "Transmissão simultânea em alta qualidade (Twitch + YouTube)",
+          "Novidades em primeira mão para quem acompanha ao vivo",
+          "Clique no link fixado no chat ou escaneie o QR Code"
+        ],
+        "cta": "Siga @virtooz em todas as redes",
+        "image": "/assets/ecan/ecan_card_3.jpg"
+      }
+    ]
+  },
+  "lowerThird": {
+    "visible": false,
+    "eyebrow": "AO VIVO • VIRTOOZ",
+    "title": "TWITCH & YOUTUBE SIMULTÂNEO",
+    "subtitle": "Siga @virtooz e ative o sininho para acompanhar todas as lives",
+    "updatedAt": 0
+  },
+  "alert": {
+    "id": 0,
+    "type": "follow",
+    "user": "NovoMembro",
+    "message": "acabou de chegar na live!",
+    "amount": ""
+  },
+  "obs": {
+    "host": "127.0.0.1",
+    "port": 4455,
+    "password": ""
+  }
+}

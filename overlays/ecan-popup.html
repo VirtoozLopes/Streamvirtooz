@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Card Sobreposto E-CAN</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    /* Fonte global sobreposta em Gameplay / Bate-Papo — entra e sai suavemente pela direita */
+    .popup-anchor {
+      position: absolute;
+      right: 36px;
+      bottom: 42px;
+      width: 520px;
+      transform: translateX(620px);
+      opacity: 0;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.4s ease;
+    }
+
+    .popup-anchor.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .popup-card {
+      overflow: hidden;
+    }
+
+    .popup-thumb {
+      position: relative;
+      width: 100%;
+      height: 224px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .popup-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .popup-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      background: rgba(11, 13, 16, 0.88);
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--amber-bright);
+    }
+
+    .popup-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .popup-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .popup-title {
+      font-size: 32px;
+      color: var(--titanium);
+      margin-bottom: 6px;
+    }
+
+    .popup-sub {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--titanium-muted);
+      margin-bottom: 10px;
+    }
+
+    .popup-cta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-anchor" id="popupAnchor">
+    <div class="surface-panel surface-chamfer accent-rail sheen popup-card">
+      <div class="popup-thumb">
+        <img id="pImg" src="/assets/ecan/ecan_card_1.jpg" alt="E-CAN" />
+        <span class="popup-badge" id="pBadge">DESTAQUE E-CAN</span>
+      </div>
+      <div class="popup-body">
+        <div class="popup-text">
+          <div class="display-lg popup-title" id="pTitle">CONHEÇA O E-CAN</div>
+          <div class="popup-sub" id="pSub"></div>
+          <div class="popup-cta" id="pCta">Digite !ecan no chat</div>
+        </div>
+        <div class="qr-box" style="padding:7px;flex:0 0 auto;">
+          <div id="qrTarget"></div>
+          <div class="qr-caption" id="qrLabel" style="font-size:10px;">ACESSE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script src="/overlays/shared/qrcode.js"></script>
+  <script>
+    let lastQr = "";
+    VirtoozSync.onState((s) => {
+      const ecan = s.ecan || {};
+      const slides = ecan.slides || [];
+      const active = slides[ecan.activeSlide] || slides[0];
+      const anchor = document.getElementById("popupAnchor");
+      anchor.classList.toggle("visible", Boolean(ecan.popupVisible));
+
+      if (active) {
+        document.getElementById("pImg").src = active.image || "/assets/ecan/ecan_card_1.jpg";
+        document.getElementById("pBadge").textContent = active.badge || "DESTAQUE E-CAN";
+        document.getElementById("pTitle").textContent = active.title || "E-CAN";
+        document.getElementById("pSub").textContent = active.subtitle || "";
+        document.getElementById("pCta").textContent = active.cta || "";
+      }
+      document.getElementById("qrLabel").textContent = ecan.qrLabel || "ACESSE";
+      if (ecan.qrUrl !== lastQr) {
+        lastQr = ecan.qrUrl;
+        document.getElementById("qrTarget").innerHTML = VirtoozQR.renderSvg(ecan.qrUrl, 98);
+      }
+    });
+  </script>
+</body>
+</html>

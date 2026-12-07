@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Tarjas (Lower Third) & Alertas</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    /* LOWER THIRD — centro-baixo, limpo, sem bater na webcam à esquerda */
+    .lt-wrap {
+      position: absolute;
+      left: 468px;
+      bottom: 42px;
+      max-width: 860px;
+      transform: translateY(140px);
+      opacity: 0;
+      transition: transform 0.6s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .lt-wrap.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .lt-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 34px 18px 24px;
+    }
+
+    .lt-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .lt-title {
+      font-size: 36px;
+      color: var(--titanium);
+      margin: 2px 0;
+    }
+
+    .lt-sub {
+      font-size: 16px;
+      color: var(--titanium-muted);
+    }
+
+    /* ALERTA ANIMADO — topo centro */
+    .alert-wrap {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translate(-50%, -180px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.35s ease;
+      min-width: 540px;
+    }
+
+    .alert-wrap.visible {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    .alert-card {
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .alert-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--amber);
+      color: #0b0d10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      flex: 0 0 auto;
+    }
+
+    .alert-user {
+      font-size: 38px;
+      color: var(--titanium);
+      line-height: 1.05;
+    }
+
+    .alert-msg {
+      font-size: 16px;
+      color: var(--titanium-muted);
+      margin-top: 2px;
+    }
+
+    .alert-amount {
+      margin-left: auto;
+      padding: 8px 16px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+  </style>
+</head>
+<body>
+  <!-- Lower Third -->
+  <div class="lt-wrap" id="ltWrap">
+    <div class="surface-panel surface-chamfer-sm accent-rail sheen lt-box">
+      <img class="lt-logo" src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+      <div>
+        <div class="eyebrow" id="ltEyebrow">AO VIVO • VIRTOOZ</div>
+        <div class="display-lg lt-title" id="ltTitle">TWITCH & YOUTUBE SIMULTÂNEO</div>
+        <div class="lt-sub" id="ltSub">Siga @virtooz em todas as redes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerta -->
+  <div class="alert-wrap" id="alertWrap">
+    <div class="surface-panel surface-chamfer accent-rail sheen alert-card">
+      <div class="alert-icon" id="alertIcon">★</div>
+      <div>
+        <div class="eyebrow" id="alertType">NOVO SEGUIDOR</div>
+        <div class="display-lg alert-user" id="alertUser">NovoMembro</div>
+        <div class="alert-msg" id="alertMsg">acabou de chegar na live!</div>
+      </div>
+      <div class="alert-amount" id="alertAmount" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script>
+    const TYPE_LABELS = {
+      follow: { label: "NOVO SEGUIDOR", icon: "★" },
+      sub: { label: "NOVO INSCRITO / SUB", icon: "◆" },
+      pix: { label: "APOIO / LIVEPIX", icon: "R$" },
+      raid: { label: "RAID CHEGANDO", icon: "⚡" },
+      ecan: { label: "AVISO E-CAN", icon: "!" },
+    };
+
+    let lastAlertId = 0;
+    let alertHideTimer = null;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.38);
+        });
+      } catch {}
+    }
+
+    function showAlert(a) {
+      if (!a || !a.id || a.id === lastAlertId) return;
+      lastAlertId = a.id;
+      const meta = TYPE_LABELS[a.type] || TYPE_LABELS.follow;
+      document.getElementById("alertType").textContent = meta.label;
+      document.getElementById("alertIcon").textContent = meta.icon;
+      document.getElementById("alertUser").textContent = a.user || "Viewer";
+      document.getElementById("alertMsg").textContent = a.message || "";
+      const amtEl = document.getElementById("alertAmount");
+      if (a.amount) {
+        amtEl.textContent = a.amount;
+        amtEl.style.display = "block";
+      } else {
+        amtEl.style.display = "none";
+      }
+      const wrap = document.getElementById("alertWrap");
+      wrap.classList.add("visible");
+      playChime();
+      clearTimeout(alertHideTimer);
+      alertHideTimer = setTimeout(() => wrap.classList.remove("visible"), 5500);
+    }
+
+    VirtoozSync.onState((s) => {
+      const lt = s.lowerThird || {};
+      document.getElementById("ltEyebrow").textContent = lt.eyebrow || "VIRTOOZ";
+      document.getElementById("ltTitle").textContent = lt.title || "";
+      document.getElementById("ltSub").textContent = lt.subtitle || "";
+      document.getElementById("ltWrap").classList.toggle("visible", Boolean(lt.visible));
+      if (s.alert && s.alert.id && lastAlertId === 0) {
+        // Ignora alerta antigo no carregamento inicial
+        lastAlertId = s.alert.id;
+      }
+    });
+
+    VirtoozSync.onAlert(showAlert);
+  </script>
+</body>
+</html>

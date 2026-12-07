@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — HUD de Gameplay</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    /* HUD limpo sobre o jogo (fundo 100% transparente) */
+    .hud-root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* Barra superior discreta estilo broadcast esportivo */
+    .top-bar {
+      position: absolute;
+      top: 22px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+    }
+
+    .top-bar.hidden {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+
+    .top-left-cluster {
+      display: flex;
+      align-items: stretch;
+      height: 44px;
+      background: var(--bg-glass-heavy);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-logo-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px 0 14px;
+      background: rgba(245, 166, 35, 0.12);
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hud-logo-cell img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .hud-logo-cell span {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--titanium);
+    }
+
+    .hud-game-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--titanium-muted);
+      text-transform: uppercase;
+    }
+
+    .hud-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .goal-pill {
+      height: 44px;
+      padding: 0 18px;
+      background: var(--bg-glass-heavy);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .goal-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .goal-bar-wrap {
+      width: 110px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      width: 48%;
+      background: linear-gradient(90deg, var(--amber-deep), var(--amber-bright));
+      transition: width 0.5s var(--ease-out-expo);
+    }
+
+    .goal-numbers {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--titanium);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dual-live-pill {
+      height: 44px;
+      padding: 0 16px;
+      background: var(--bg-glass-heavy);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    /* Moldura da Webcam 16:9 no canto inferior esquerdo
+       Área interna transparente EXATA: left: 36px, top: 822px, width: 384px, height: 216px */
+    .cam-wrapper {
+      position: absolute;
+      left: 30px;
+      top: 786px;
+      width: 396px;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
+
+    .cam-wrapper.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .cam-header {
+      height: 36px;
+      background: var(--bg-glass-heavy);
+      border: 1px solid var(--hairline-strong);
+      border-bottom: none;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cam-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cam-header-left img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .cam-header-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.14em;
+      color: var(--titanium);
+    }
+
+    .cam-window {
+      position: relative;
+      width: 396px;
+      height: 228px;
+      border: 6px solid #13161b;
+      outline: 1px solid var(--hairline-strong);
+      background: transparent;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Cantoneiras metálicas / âmbar de broadcast */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .corner-tl { top: -6px; left: -6px; border-top: 3px solid var(--amber); border-left: 3px solid var(--amber); }
+    .corner-tr { top: -6px; right: -6px; border-top: 3px solid var(--amber); border-right: 3px solid var(--amber); }
+    .corner-bl { bottom: -6px; left: -6px; border-bottom: 3px solid var(--amber); border-left: 3px solid var(--amber); }
+    .corner-br { bottom: -6px; right: -6px; border-bottom: 3px solid var(--amber); border-right: 3px solid var(--amber); }
+
+    .cam-footer-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--amber-bright) 0%, var(--amber-deep) 55%, transparent 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-root">
+    <div class="top-bar" id="topBar">
+      <div class="top-left-cluster">
+        <div class="hud-logo-cell">
+          <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+          <span id="brandName">VIRTOOZ</span>
+        </div>
+        <div class="hud-game-cell">
+          <span class="live-tag"><span class="dot"></span>AO VIVO</span>
+          <span id="currentGame">GAMEPLAY COMPETITIVA</span>
+        </div>
+      </div>
+
+      <div class="hud-right-cluster">
+        <div class="goal-pill">
+          <span class="goal-label" id="goalLabel">META DE SEGUIDORES</span>
+          <div class="goal-bar-wrap">
+            <div class="goal-bar-fill" id="goalBar"></div>
+          </div>
+          <span class="goal-numbers" id="goalNumbers">120 / 250</span>
+        </div>
+
+        <div class="dual-live-pill">
+          <span class="plat-dot-twitch"></span><span>TWITCH</span>
+          <span style="opacity:0.25">|</span>
+          <span class="plat-dot-yt"></span><span>YOUTUBE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-wrapper" id="camWrapper">
+      <div class="cam-header sheen">
+        <div class="cam-header-left">
+          <img src="/assets/logo/virtooz_emblem.png" alt="" />
+          <span class="cam-header-name" id="camName">VIRTOOZ</span>
+        </div>
+        <span class="eyebrow" style="font-size:11px;" id="camSocial">@virtooz</span>
+      </div>
+      <div class="cam-window">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+      </div>
+      <div class="cam-footer-bar"></div>
+    </div>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script>
+    VirtoozSync.onState((s) => {
+      document.getElementById("brandName").textContent = s.channel.name;
+      document.getElementById("camName").textContent = s.channel.name;
+      document.getElementById("camSocial").textContent = s.channel.instagram || "@virtooz";
+      document.getElementById("currentGame").textContent = s.live.currentGame;
+      document.getElementById("goalLabel").textContent = s.live.goalLabel;
+      const cur = Number(s.live.goalCurrent || 0);
+      const tgt = Math.max(1, Number(s.live.goalTarget || 100));
+      document.getElementById("goalNumbers").textContent = `${cur} / ${tgt}`;
+      document.getElementById("goalBar").style.width = `${Math.min(100, (cur / tgt) * 100)}%`;
+      document.getElementById("topBar").classList.toggle("hidden", s.live.showTopBar === false);
+      document.getElementById("camWrapper").classList.toggle("hidden", s.live.showWebcamFrame === false);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Encerramento</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outro-shell {
+      position: relative;
+      z-index: 5;
+      width: 1320px;
+      padding: 64px 76px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .brand-row img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+
+    .title {
+      font-size: 86px;
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      font-size: 21px;
+      color: var(--titanium-muted);
+      line-height: 1.5;
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .soc-card {
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .soc-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--amber);
+    }
+
+    .soc-val {
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--titanium);
+    }
+
+    .qr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="full-bg" src="/assets/backgrounds/bg_ending.jpg" alt="" />
+    <div class="full-bg-scrim"></div>
+
+    <main class="surface-panel surface-chamfer accent-rail sheen outro-shell">
+      <div>
+        <div class="brand-row">
+          <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+          <div>
+            <div class="eyebrow">TRANSMISSÃO ENCERRADA</div>
+            <div class="display-lg" style="font-size:32px;" id="brandName">VIRTOOZ</div>
+          </div>
+        </div>
+
+        <h1 class="display-xl title">OBRIGADO POR ASSISTIR</h1>
+        <p class="sub">Valeu demais pela presença! Siga nas redes para acompanhar os melhores momentos, avisos de próximas lives e novidades do espaço E-CAN.</p>
+
+        <div class="socials-grid">
+          <div class="soc-card"><span class="soc-label">TWITCH</span><span class="soc-val" id="twitchHandle">twitch.tv/virtooz</span></div>
+          <div class="soc-card"><span class="soc-label">YOUTUBE</span><span class="soc-val" id="ytHandle">youtube.com/@virtooz</span></div>
+          <div class="soc-card"><span class="soc-label">INSTAGRAM</span><span class="soc-val" id="igHandle">@virtooz</span></div>
+          <div class="soc-card"><span class="soc-label">TIKTOK</span><span class="soc-val" id="ttHandle">@virtooz</span></div>
+        </div>
+      </div>
+
+      <div class="qr-col">
+        <div class="qr-box" style="padding:14px;">
+          <div id="qrTarget"></div>
+          <div class="qr-caption" id="qrLabel">ACESSE AGORA</div>
+        </div>
+        <div class="eyebrow" style="color:var(--slate);font-size:12px;">ESCANEIE COM O CELULAR</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script src="/overlays/shared/qrcode.js"></script>
+  <script>
+    let lastQr = "";
+    VirtoozSync.onState((s) => {
+      document.getElementById("brandName").textContent = s.channel.name;
+      document.getElementById("twitchHandle").textContent = s.channel.twitch;
+      document.getElementById("ytHandle").textContent = s.channel.youtube;
+      document.getElementById("igHandle").textContent = s.channel.instagram;
+      document.getElementById("ttHandle").textContent = s.channel.tiktok;
+      document.getElementById("qrLabel").textContent = s.ecan.qrLabel || "SIGA O VIRTOOZ";
+      if (s.ecan.qrUrl !== lastQr) {
+        lastQr = s.ecan.qrUrl;
+        document.getElementById("qrTarget").innerHTML = VirtoozQR.renderSvg(s.ecan.qrUrl, 196);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Já Voltamos (BRB)</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      position: relative;
+      z-index: 5;
+      width: 980px;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .card img.emblem {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+    }
+
+    .title {
+      font-size: 92px;
+      color: var(--titanium);
+    }
+
+    .desc {
+      font-size: 21px;
+      color: var(--titanium-muted);
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .brb-timer {
+      margin-top: 8px;
+      padding: 14px 36px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--amber-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .socials-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="full-bg" src="/assets/backgrounds/bg_brb.jpg" alt="" />
+    <div class="full-bg-scrim"></div>
+
+    <main class="surface-panel surface-chamfer accent-rail sheen card">
+      <img class="emblem" src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+      <div class="eyebrow">PAUSA RÁPIDA // NÃO SAI DAÍ</div>
+      <h1 class="display-xl title">JÁ VOLTAMOS</h1>
+      <p class="desc">Segura no chat que o Virtooz já retorna para continuar a gameplay ao vivo!</p>
+      <div class="brb-timer" id="brbTimer">03:00</div>
+      <div class="socials-row platform-badges">
+        <span class="plat-item"><span class="plat-dot-twitch"></span><span id="twitchHandle">twitch.tv/virtooz</span></span>
+        <span class="plat-item"><span class="plat-dot-yt"></span><span id="ytHandle">youtube.com/@virtooz</span></span>
+      </div>
+    </main>
+
+    <footer class="ticker-bar">
+      <div class="ticker-brand">VIRTOOZ</div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script>
+    let latestState = null;
+    VirtoozSync.onState((s) => {
+      latestState = s;
+      document.getElementById("twitchHandle").textContent = s.channel.twitch;
+      document.getElementById("ytHandle").textContent = s.channel.youtube;
+      document.getElementById("tickerTrack").innerHTML = VirtoozSync.buildTickerHTML(s.live.tickerItems);
+      tick();
+    });
+    function tick() {
+      if (!latestState) return;
+      const rem = VirtoozSync.computeRemaining(latestState.timer, "brb");
+      document.getElementById("brbTimer").textContent = VirtoozSync.formatMMSS(rem);
+    }
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>

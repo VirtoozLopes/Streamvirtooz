@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Destaque E-CAN</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    .ecan-stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+
+    /* Fundo recortado ao redor da câmera PiP no canto inferior direito
+       Área transparente EXATA para Webcam PiP: left: 1472px, top: 756px, width: 384px, height: 216px */
+    .stage-bg-layer {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 24% 35%, rgba(245, 166, 35, 0.08) 0%, transparent 55%),
+        linear-gradient(135deg, #0b0d10 0%, #11151b 55%, #090b0e 100%);
+      /* Recorta um buraco transparente exato onde a câmera PiP fica atrás */
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 100%, 0% 100%,
+        0% 756px, 1472px 756px, 1472px 972px, 1856px 972px, 1856px 756px, 0% 756px
+      );
+    }
+
+    .topbar {
+      position: absolute;
+      top: 38px;
+      left: 64px;
+      right: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .ecan-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ecan-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .ecan-brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: 0.14em;
+    }
+
+    .slide-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-pill {
+      height: 36px;
+      padding: 0 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      transition: all 0.35s var(--ease-out-expo);
+    }
+
+    .slide-pill.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b0d10;
+    }
+
+    /* Grade principal: Imagem à esquerda (1060px) + Editorial/Tópicos à direita */
+    .main-grid {
+      position: absolute;
+      top: 126px;
+      left: 64px;
+      right: 64px;
+      bottom: 84px;
+      display: grid;
+      grid-template-columns: 1080px 1fr;
+      gap: 44px;
+      z-index: 4;
+    }
+
+    .visual-card {
+      position: relative;
+      height: 684px;
+      overflow: hidden;
+      background: #0d1015;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.45s ease, transform 0.6s var(--ease-out-expo);
+    }
+
+    .visual-card.switching img {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .visual-caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 32px;
+      background: linear-gradient(180deg, transparent 0%, rgba(11, 13, 16, 0.94) 65%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .cta-box {
+      padding: 16px 26px;
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-text {
+      font-family: var(--font-ui);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--titanium);
+    }
+
+    /* Coluna direita: Conteúdo do slide + Espaço livre embaixo para Webcam PiP */
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 14px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--amber-bright);
+      margin-bottom: 16px;
+    }
+
+    .slide-title {
+      font-size: 64px;
+      color: var(--titanium);
+      margin-bottom: 16px;
+    }
+
+    .slide-subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--titanium-muted);
+      margin-bottom: 28px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--hairline);
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--titanium);
+    }
+
+    .bullet-num {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      padding-top: 2px;
+    }
+
+    /* QR Code posicionado à esquerda da câmera PiP */
+    .qr-area {
+      position: absolute;
+      left: 1208px;
+      top: 756px;
+      width: 232px;
+      height: 216px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    /* Moldura exata ao redor da janela transparente da câmera PiP */
+    .pip-frame {
+      position: absolute;
+      left: 1472px;
+      top: 756px;
+      width: 384px;
+      height: 216px;
+      border: 3px solid var(--amber);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .pip-label {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      padding: 4px 12px;
+      background: var(--amber);
+      color: #0b0d10;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+  <div class="ecan-stage">
+    <div class="stage-bg-layer"></div>
+
+    <header class="topbar">
+      <div class="ecan-brand">
+        <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+        <div>
+          <div class="ecan-brand-title">ESPAÇO <span style="color:var(--amber);">E-CAN</span></div>
+          <div class="eyebrow" style="font-size:11px;color:var(--slate);">APRESENTAÇÃO AO VIVO • VIRTOOZ</div>
+        </div>
+      </div>
+
+      <div class="slide-pills" id="slidePills"></div>
+    </header>
+
+    <main class="main-grid">
+      <div>
+        <div class="visual-card surface-chamfer" id="visualCard">
+          <img id="slideImage" src="/assets/ecan/ecan_card_1.jpg" alt="E-CAN" />
+          <div class="visual-caption-bar">
+            <span class="eyebrow" id="visualBadge">DESTAQUE E-CAN • 01</span>
+            <span class="live-tag"><span class="dot"></span>AO VIVO</span>
+          </div>
+        </div>
+
+        <div class="surface-panel accent-rail cta-box">
+          <div>
+            <div class="eyebrow" style="font-size:11px;">CHAMADA AO VIVO</div>
+            <div class="cta-text" id="slideCta">Digite !ecan no chat ou escaneie o QR Code</div>
+          </div>
+          <div class="eyebrow" id="qrUrlText" style="color:var(--titanium-muted);font-size:13px;">twitch.tv/virtooz</div>
+        </div>
+      </div>
+
+      <div class="info-col">
+        <span class="slide-badge" id="slideBadge">DESTAQUE E-CAN • 01</span>
+        <h1 class="display-xl slide-title" id="slideTitle">CONHEÇA O E-CAN</h1>
+        <p class="slide-subtitle" id="slideSubtitle"></p>
+        <ul class="bullet-list" id="slideBullets"></ul>
+      </div>
+    </main>
+
+    <div class="surface-panel qr-area">
+      <div class="qr-box" style="padding:8px;">
+        <div id="qrTarget"></div>
+        <div class="qr-caption" id="qrLabel">ACESSE AGORA</div>
+      </div>
+    </div>
+
+    <div class="pip-frame">
+      <div class="pip-label">VIRTOOZ // AO VIVO</div>
+    </div>
+
+    <footer class="ticker-bar">
+      <div class="ticker-brand">E-CAN</div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script src="/overlays/shared/qrcode.js"></script>
+  <script>
+    let currentImage = "";
+    let lastQr = "";
+    let localSlideIdx = 0;
+    let latestEcan = null;
+    let autoTimer = null;
+
+    function renderSlide(slide, idx, total) {
+      if (!slide) return;
+      document.getElementById("slideBadge").textContent = slide.badge || `SLIDE 0${idx + 1}`;
+      document.getElementById("visualBadge").textContent = slide.badge || `SLIDE 0${idx + 1}`;
+      document.getElementById("slideTitle").textContent = slide.title || "E-CAN";
+      document.getElementById("slideSubtitle").textContent = slide.subtitle || "";
+      document.getElementById("slideCta").textContent = slide.cta || "";
+
+      const bulletsEl = document.getElementById("slideBullets");
+      const bullets = Array.isArray(slide.bullets) ? slide.bullets : [];
+      bulletsEl.innerHTML = bullets
+        .map((b, i) => `<li><span class="bullet-num">0${i + 1}</span><span>${VirtoozSync.escapeHtml(b)}</span></li>`)
+        .join("");
+
+      const pillsEl = document.getElementById("slidePills");
+      pillsEl.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<span class="slide-pill ${i === idx ? "active" : ""}">0${i + 1}</span>`
+      ).join("");
+
+      const imgSrc = slide.image || "/assets/ecan/ecan_card_1.jpg";
+      if (imgSrc !== currentImage) {
+        currentImage = imgSrc;
+        const card = document.getElementById("visualCard");
+        const img = document.getElementById("slideImage");
+        card.classList.add("switching");
+        setTimeout(() => {
+          img.src = imgSrc;
+          card.classList.remove("switching");
+        }, 200);
+      }
+    }
+
+    function setupAutoRotate() {
+      if (autoTimer) clearInterval(autoTimer);
+      if (latestEcan && latestEcan.autoRotate && (latestEcan.slides || []).length > 1) {
+        const ms = Math.max(4, Number(latestEcan.rotateIntervalSec || 12)) * 1000;
+        autoTimer = setInterval(() => {
+          const slides = latestEcan.slides || [];
+          localSlideIdx = (localSlideIdx + 1) % slides.length;
+          renderSlide(slides[localSlideIdx], localSlideIdx, slides.length);
+        }, ms);
+      }
+    }
+
+    VirtoozSync.onState((s) => {
+      latestEcan = s.ecan;
+      const slides = s.ecan.slides || [];
+      localSlideIdx = Math.min(Math.max(0, Number(s.ecan.activeSlide || 0)), Math.max(0, slides.length - 1));
+      renderSlide(slides[localSlideIdx], localSlideIdx, slides.length);
+      document.getElementById("qrLabel").textContent = s.ecan.qrLabel || "ACESSE AGORA";
+      document.getElementById("qrUrlText").textContent = (s.ecan.qrUrl || "").replace(/^https?:\/\//, "");
+      if (s.ecan.qrUrl !== lastQr) {
+        lastQr = s.ecan.qrUrl;
+        document.getElementById("qrTarget").innerHTML = VirtoozQR.renderSvg(s.ecan.qrUrl, 140);
+      }
+      document.getElementById("tickerTrack").innerHTML = VirtoozSync.buildTickerHTML(s.live.tickerItems);
+      setupAutoRotate();
+    });
+  </script>
+</body>
+</html>

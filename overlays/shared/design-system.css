@@ -1,0 +1,326 @@
+/* ============================================================================
+   STREAMVIRTOOZ — BROADCAST DESIGN SYSTEM (1920x1080 OBS Overlays)
+   Estética: Tier-1 Esports Broadcast (Obsidian Carbon + Solar Amber + Titanium)
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-obsidian: #0b0d10;
+  --bg-surface: #13161b;
+  --bg-surface-2: #1a1f27;
+  --bg-glass: rgba(13, 16, 21, 0.86);
+  --bg-glass-heavy: rgba(11, 13, 16, 0.93);
+
+  --amber: #f5a623;
+  --amber-bright: #ffc247;
+  --amber-deep: #d97706;
+  --amber-soft: rgba(245, 166, 35, 0.14);
+
+  --titanium: #f4f6f8;
+  --titanium-muted: #c2cad4;
+  --slate: #8490a0;
+  --hairline: rgba(244, 246, 248, 0.11);
+  --hairline-strong: rgba(244, 246, 248, 0.22);
+
+  --crimson: #e63946;
+  --twitch: #9146ff;
+  --youtube: #ff2b2b;
+  --success: #22c55e;
+
+  --font-display: 'Barlow Condensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+  --font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--titanium);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Textura sutil de superfície broadcast (granulado fino sem ruído excessivo) */
+.surface-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 29, 36, 0.94) 0%, rgba(12, 14, 18, 0.96) 100%);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.surface-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+}
+
+.surface-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+/* Barra lateral de acento sólida (marca registrada broadcast esportivo) */
+.accent-rail {
+  position: relative;
+}
+.accent-rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber-deep) 100%);
+}
+
+/* Tipografia */
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 0.96;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* Indicador AO VIVO técnico e limpo */
+.live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.live-tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: liveBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* Fundo em tela cheia com vinheta cinematográfica */
+.full-bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  filter: brightness(0.76) contrast(1.06);
+  transform: scale(1.03);
+  animation: slowDrift 28s ease-in-out infinite alternate;
+}
+
+.full-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(11, 13, 16, 0.35) 0%, rgba(11, 13, 16, 0.86) 82%),
+    linear-gradient(180deg, rgba(11, 13, 16, 0.65) 0%, transparent 25%, transparent 72%, rgba(11, 13, 16, 0.92) 100%);
+}
+
+@keyframes slowDrift {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(-10px, -6px, 0); }
+}
+
+/* Feixe de brilho diagonal sutil sobre painéis */
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  25%, 100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  pointer-events: none;
+  animation: sheenSweep 8s var(--ease-smooth) infinite;
+}
+
+/* Ticker deslizante suave */
+.ticker-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  background: var(--bg-glass-heavy);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ticker-brand {
+  flex: 0 0 auto;
+  height: 100%;
+  padding: 0 26px;
+  background: var(--amber);
+  color: #0b0d10;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.ticker-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 48px;
+  padding-left: 48px;
+  animation: tickerScroll 34s linear infinite;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--titanium-muted);
+}
+
+.ticker-sep {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--amber);
+  transform: rotate(45deg);
+  margin-right: 48px;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Pílula de plataforma (Twitch / YouTube) */
+.platform-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--titanium);
+  letter-spacing: 0.04em;
+}
+
+.plat-dot-twitch {
+  width: 8px;
+  height: 8px;
+  background: var(--twitch);
+}
+
+.plat-dot-yt {
+  width: 8px;
+  height: 8px;
+  background: var(--youtube);
+}
+
+/* Container QR Code */
+.qr-box {
+  background: #ffffff;
+  padding: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.qr-box svg {
+  display: block;
+}
+
+.qr-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #0b0d10;
+  text-transform: uppercase;
+}

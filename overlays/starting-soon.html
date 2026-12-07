@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtooz — Começando em Breve</title>
+  <link rel="stylesheet" href="/overlays/shared/design-system.css" />
+  <style>
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-meta {
+      position: absolute;
+      top: 44px;
+      left: 64px;
+      right: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-lockup img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(245, 166, 35, 0.35));
+    }
+
+    .brand-lockup .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-lockup .sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.18em;
+    }
+
+    .center-hero {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -28px;
+    }
+
+    .emblem-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatEmblem 4.6s ease-in-out infinite;
+    }
+
+    .emblem-wrap img {
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.8));
+    }
+
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .headline {
+      font-size: 98px;
+      color: var(--titanium);
+      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      margin-bottom: 26px;
+    }
+
+    .timer-shell {
+      min-width: 460px;
+      padding: 26px 56px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .timer-digits {
+      font-family: var(--font-mono);
+      font-size: 104px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: var(--titanium);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-progress-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--amber-deep), var(--amber-bright));
+      transition: width 0.5s linear;
+    }
+
+    .game-caption {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-ui);
+      font-size: 18px;
+      color: var(--titanium-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .game-chip {
+      padding: 6px 16px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      color: var(--titanium);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .socials-strip {
+      position: absolute;
+      bottom: 84px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--titanium-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .social-key {
+      color: var(--amber);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="full-bg" src="/assets/backgrounds/bg_starting.jpg" alt="" />
+    <div class="full-bg-scrim"></div>
+
+    <header class="top-meta">
+      <div class="brand-lockup">
+        <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz" />
+        <div>
+          <div class="name" id="brandName">VIRTOOZ</div>
+          <div class="sub" id="brandTagline">GAMEPLAY AO VIVO • TWITCH & YOUTUBE</div>
+        </div>
+      </div>
+
+      <div class="platform-badges">
+        <span class="plat-item"><span class="plat-dot-twitch"></span><span id="twitchHandle">twitch.tv/virtooz</span></span>
+        <span class="plat-item"><span class="plat-dot-yt"></span><span id="ytHandle">youtube.com/@virtooz</span></span>
+      </div>
+    </header>
+
+    <main class="center-hero">
+      <div class="emblem-wrap">
+        <img src="/assets/logo/virtooz_emblem.png" alt="Virtooz Emblem" />
+      </div>
+      <div class="status-line" id="timerStatus">PREPARE-SE // TRANSMISSÃO EM INSTANTES</div>
+      <h1 class="display-xl headline">COMEÇANDO EM BREVE</h1>
+
+      <div class="surface-panel surface-chamfer accent-rail sheen timer-shell">
+        <div class="timer-digits" id="timerDigits">05:00</div>
+        <div class="timer-progress-bg">
+          <div class="timer-progress-fill" id="timerBar"></div>
+        </div>
+      </div>
+
+      <div class="game-caption">
+        <span class="game-chip" id="currentGame">GAMEPLAY COMPETITIVA</span>
+        <span id="streamTitle">Cola no chat! Live simultânea na Twitch e YouTube</span>
+      </div>
+    </main>
+
+    <div class="socials-strip">
+      <div class="social-item"><span class="social-key">IG</span><span id="igHandle">@virtooz</span></div>
+      <div class="social-item"><span class="social-key">TIKTOK</span><span id="ttHandle">@virtooz</span></div>
+      <div class="social-item"><span class="social-key">DISCORD</span><span id="dcHandle">discord.gg/virtooz</span></div>
+    </div>
+
+    <footer class="ticker-bar">
+      <div class="ticker-brand">VIRTOOZ</div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/overlays/shared/live-sync.js"></script>
+  <script>
+    let latestState = null;
+
+    function renderState(s) {
+      latestState = s;
+      document.getElementById("brandName").textContent = s.channel.name;
+      document.getElementById("brandTagline").textContent = s.channel.tagline;
+      document.getElementById("twitchHandle").textContent = s.channel.twitch;
+      document.getElementById("ytHandle").textContent = s.channel.youtube;
+      document.getElementById("igHandle").textContent = s.channel.instagram;
+      document.getElementById("ttHandle").textContent = s.channel.tiktok;
+      document.getElementById("dcHandle").textContent = s.channel.discord;
+      document.getElementById("currentGame").textContent = s.live.currentGame;
+      document.getElementById("streamTitle").textContent = s.live.streamTitle;
+      document.getElementById("tickerTrack").innerHTML = VirtoozSync.buildTickerHTML(s.live.tickerItems);
+      updateTimerTick();
+    }
+
+    function updateTimerTick() {
+      if (!latestState) return;
+      const t = latestState.timer;
+      const rem = VirtoozSync.computeRemaining(t);
+      const total = Math.max(1, t.durationSeconds || 300);
+      document.getElementById("timerDigits").textContent = VirtoozSync.formatMMSS(rem);
+      document.getElementById("timerBar").style.width = `${Math.min(100, (rem / total) * 100)}%`;
+      document.getElementById("timerStatus").textContent =
+        rem === 0
+          ? "ENTRANDO NO AR AGORA // VIRTOOZ"
+          : t.running
+          ? "CONTAGEM REGRESSIVA ATIVA // TRANSMISSÃO EM INSTANTES"
+          : "PREPARE-SE // TRANSMISSÃO EM INSTANTES";
+    }
+
+    VirtoozSync.onState(renderState);
+    setInterval(updateTimerTick, 250);
+  </script>
+</body>
+</html>
