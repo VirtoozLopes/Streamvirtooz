@@ -1,34 +1,38 @@
 /* ============================================================================
    STREAMVIRTOOZ — BROADCAST DESIGN SYSTEM (1920x1080 OBS Overlays)
-   Estética: Tier-1 Esports Broadcast (Obsidian Carbon + Solar Amber + Titanium)
+   Estética: Medieval Rústico & Forja Laranja Brasa (Ferro Batido + Bronze + Pergaminho)
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  --bg-obsidian: #0b0d10;
-  --bg-surface: #13161b;
-  --bg-surface-2: #1a1f27;
-  --bg-glass: rgba(13, 16, 21, 0.86);
-  --bg-glass-heavy: rgba(11, 13, 16, 0.93);
+  --bg-obsidian: #110d0a;
+  --bg-surface: #1b140f;
+  --bg-surface-2: #251b14;
+  --bg-glass: rgba(20, 14, 10, 0.88);
+  --bg-glass-heavy: rgba(16, 11, 8, 0.94);
 
-  --amber: #f5a623;
-  --amber-bright: #ffc247;
-  --amber-deep: #d97706;
-  --amber-soft: rgba(245, 166, 35, 0.14);
+  /* Laranja Brasa / Fogo de Forja */
+  --amber: #e85d1a;
+  --amber-bright: #ff8a2b;
+  --amber-deep: #b33b0c;
+  --amber-soft: rgba(232, 93, 26, 0.16);
 
-  --titanium: #f4f6f8;
-  --titanium-muted: #c2cad4;
-  --slate: #8490a0;
-  --hairline: rgba(244, 246, 248, 0.11);
-  --hairline-strong: rgba(244, 246, 248, 0.22);
+  /* Bronze Rústico & Pergaminho */
+  --bronze: #c88a3b;
+  --bronze-dark: #7a4e22;
+  --titanium: #f3e7d3;
+  --titanium-muted: #cbb99f;
+  --slate: #98836c;
+  --hairline: rgba(200, 138, 59, 0.24);
+  --hairline-strong: rgba(200, 138, 59, 0.48);
 
-  --crimson: #e63946;
+  --crimson: #b8292f;
   --twitch: #9146ff;
   --youtube: #ff2b2b;
   --success: #22c55e;
 
-  --font-display: 'Barlow Condensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+  --font-display: 'Cinzel', 'Georgia', 'Times New Roman', serif;
   --font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Consolas', monospace;
 
@@ -56,37 +60,47 @@ body {
   user-select: none;
 }
 
-/* Textura sutil de superfície broadcast (granulado fino sem ruído excessivo) */
+/* Superfície rústica de ferro forjado com filete interno de bronze envelhecido */
 .surface-panel {
   position: relative;
-  background: linear-gradient(160deg, rgba(24, 29, 36, 0.94) 0%, rgba(12, 14, 18, 0.96) 100%);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(232, 93, 26, 0.11) 0%, transparent 55%),
+    linear-gradient(165deg, rgba(34, 24, 17, 0.95) 0%, rgba(16, 11, 8, 0.97) 100%);
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(243, 231, 211, 0.05),
+    inset 0 1px 0 rgba(255, 138, 43, 0.16);
 }
 
+/* Corte heráldico chanfrado nos 4 cantos (escudo/placa de ferro medieval) */
 .surface-chamfer {
   clip-path: polygon(
-    0 0,
-    calc(100% - 22px) 0,
-    100% 22px,
-    100% 100%,
-    22px 100%,
-    0 calc(100% - 22px)
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
   );
 }
 
 .surface-chamfer-sm {
   clip-path: polygon(
-    0 0,
-    calc(100% - 14px) 0,
-    100% 14px,
-    100% 100%,
-    14px 100%,
-    0 calc(100% - 14px)
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
   );
 }
 
-/* Barra lateral de acento sólida (marca registrada broadcast esportivo) */
+/* Filete vertical em brasa laranja incandescente */
 .accent-rail {
   position: relative;
 }
@@ -97,46 +111,47 @@ body {
   top: 0;
   bottom: 0;
   width: 5px;
-  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber-deep) 100%);
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 55%, var(--amber-deep) 100%);
 }
 
-/* Tipografia */
+/* Tipografia medieval majestosa e ultra-legível */
 .display-xl {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  line-height: 0.96;
+  line-height: 1.02;
 }
 
 .display-lg {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  line-height: 1.02;
+  line-height: 1.08;
 }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--amber-bright);
 }
 
-/* Indicador AO VIVO técnico e limpo */
+/* Selo lacre de cera AO VIVO */
 .live-tag {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  background: var(--crimson);
-  color: #fff;
+  padding: 5px 13px;
+  background: linear-gradient(180deg, #c93238 0%, #8e1c21 100%);
+  border: 1px solid rgba(255, 170, 120, 0.35);
+  color: #fff6eb;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -145,7 +160,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fff;
+  background: #ffd1a6;
   animation: liveBlink 1.4s ease-in-out infinite;
 }
 
@@ -154,14 +169,14 @@ body {
   50% { opacity: 0.25; }
 }
 
-/* Fundo em tela cheia com vinheta cinematográfica */
+/* Fundo em tela cheia com vinheta quente de tocha/crepúsculo */
 .full-bg {
   position: absolute;
   inset: 0;
   width: 1920px;
   height: 1080px;
   object-fit: cover;
-  filter: brightness(0.76) contrast(1.06);
+  filter: brightness(0.76) contrast(1.06) saturate(1.08);
   transform: scale(1.03);
   animation: slowDrift 28s ease-in-out infinite alternate;
 }
@@ -170,8 +185,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 48%, rgba(11, 13, 16, 0.35) 0%, rgba(11, 13, 16, 0.86) 82%),
-    linear-gradient(180deg, rgba(11, 13, 16, 0.65) 0%, transparent 25%, transparent 72%, rgba(11, 13, 16, 0.92) 100%);
+    radial-gradient(circle at 50% 48%, rgba(20, 13, 9, 0.34) 0%, rgba(14, 9, 6, 0.88) 84%),
+    linear-gradient(180deg, rgba(16, 10, 7, 0.68) 0%, transparent 26%, transparent 70%, rgba(14, 9, 6, 0.94) 100%);
 }
 
 @keyframes slowDrift {
@@ -179,7 +194,7 @@ body {
   100% { transform: scale(1.06) translate3d(-10px, -6px, 0); }
 }
 
-/* Feixe de brilho diagonal sutil sobre painéis */
+/* Brilho sutil de fogo passando sobre placas metálicas */
 @keyframes sheenSweep {
   0% { transform: translateX(-140%) skewX(-22deg); }
   25%, 100% { transform: translateX(260%) skewX(-22deg); }
@@ -194,13 +209,13 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 32%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 168, 92, 0.11), transparent);
   pointer-events: none;
-  animation: sheenSweep 8s var(--ease-smooth) infinite;
+  animation: sheenSweep 8.5s var(--ease-smooth) infinite;
 }
 
-/* Ticker deslizante suave */
+/* Letreiro inferior estilo faixa rústica de ferro e brasa */
 .ticker-bar {
   position: absolute;
   left: 0;
@@ -208,7 +223,7 @@ body {
   bottom: 0;
   height: 46px;
   background: var(--bg-glass-heavy);
-  border-top: 1px solid var(--hairline);
+  border-top: 2px solid var(--bronze-dark);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -217,17 +232,18 @@ body {
 .ticker-brand {
   flex: 0 0 auto;
   height: 100%;
-  padding: 0 26px;
-  background: var(--amber);
-  color: #0b0d10;
+  padding: 0 28px;
+  background: linear-gradient(135deg, var(--amber-bright) 0%, var(--amber) 55%, var(--amber-deep) 100%);
+  color: #140c07;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: 0.14em;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.16em;
   display: flex;
   align-items: center;
   gap: 10px;
   z-index: 2;
+  border-right: 2px solid rgba(243, 231, 211, 0.35);
 }
 
 .ticker-track-wrap {
@@ -247,7 +263,7 @@ body {
   padding-left: 48px;
   animation: tickerScroll 34s linear infinite;
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -256,11 +272,12 @@ body {
 
 .ticker-sep {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   background: var(--amber);
   transform: rotate(45deg);
   margin-right: 48px;
+  box-shadow: 0 0 8px rgba(232, 93, 26, 0.7);
 }
 
 @keyframes tickerScroll {
@@ -268,7 +285,7 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-/* Pílula de plataforma (Twitch / YouTube) */
+/* Badges de plataforma (Twitch / YouTube) em placa rústica */
 .platform-badges {
   display: inline-flex;
   align-items: center;
@@ -280,8 +297,8 @@ body {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--hairline);
+  background: rgba(24, 17, 12, 0.85);
+  border: 1px solid var(--hairline-strong);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
@@ -301,15 +318,16 @@ body {
   background: var(--youtube);
 }
 
-/* Container QR Code */
+/* Container QR Code com borda de pergaminho quente (mantém alto contraste para leitura perfeita!) */
 .qr-box {
-  background: #ffffff;
+  background: #faf3e6;
+  border: 2px solid var(--bronze);
   padding: 10px;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
 .qr-box svg {
@@ -317,10 +335,10 @@ body {
 }
 
 .qr-caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.14em;
-  color: #0b0d10;
+  color: #1a110b;
   text-transform: uppercase;
 }

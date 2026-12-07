@@ -1,6 +1,6 @@
 # Streamvirtooz — Pacote Completo e Portátil de Live para OBS Studio
 
-Pacote profissional e 100% portável criado para o canal **VIRTOOZ** (live de jogos na **Twitch + YouTube** simultaneamente), com identidade visual exclusiva, transições animadas **Stinger** com transparência, espaço configurável **E-CAN**, filtros de áudio de estúdio e **Painel de Direção Web** (estilo Stream Deck) para a pessoa encarregada operar a live.
+Pacote profissional e 100% portável criado para o canal **VIRTOOZ** (live de jogos na **Twitch + YouTube** simultaneamente), com identidade visual **Medieval Rústica & Laranja Brasa** (brasão forjado, ferro batido, bronze envelhecido e fogo de forja), transições animadas **Stinger** com transparência, espaço configurável **E-CAN**, filtros de áudio de estúdio e **Painel de Direção Web** (estilo Stream Deck) para a pessoa encarregada operar a live.
 
 ---
 
@@ -8,7 +8,7 @@ Pacote profissional e 100% portável criado para o canal **VIRTOOZ** (live de jo
 
 | Recurso | Descrição |
 | :--- | :--- |
-| **Identidade Visual & Logo** | Emblema oficial **VIRTOOZ** transparente (`assets/logo/virtooz_emblem.png`) + 3 fundos cinematográficos exclusivos. |
+| **Identidade Visual Medieval** | Brasão heráldico **VIRTOOZ** transparente (`assets/logo/virtooz_emblem.png`) + 3 fundos medievais rústicos em tons quentes de forja e laranja brasa. |
 | **Transições Animadas (Stinger)** | 2 arquivos `.webm` em 1080p 60fps com transparência real e efeito sonoro (*whoosh*): **Principal Virtooz** (corte em 750ms) e **Destaque E-CAN** (corte em 700ms). |
 | **7 Cenas Prontas no OBS** | `01 - Começando em Breve`, `02 - Bate-Papo`, `03 - Gameplay`, `04 - Destaque E-CAN`, `05 - Já Voltamos`, `06 - Encerramento` e `99 - PRIVACIDADE (Pânico)`. |
 | **Espaço E-CAN (Cena + Pop-up)** | 3 artes visuais prontas + carrossel editável + QR Code SVG 100% offline + upload de novas imagens direto pelo navegador. |

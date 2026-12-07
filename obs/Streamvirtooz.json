@@ -31,7 +31,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Começando em Breve",
-      "uuid": "038522db-f2c7-45a2-936d-42f0913d30c3",
+      "uuid": "38fb4ff2-c0ba-49cc-8f56-e10be7fb8e21",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -65,7 +65,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Bate-Papo",
-      "uuid": "526417b1-8856-47ec-b47e-753580827a99",
+      "uuid": "2c9910bb-20f0-431c-b8cb-1171d1a4f786",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -99,7 +99,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - HUD Gameplay",
-      "uuid": "53f6e4d7-ebb2-4c2e-892a-c88e972cbe1e",
+      "uuid": "77a67636-ac33-4234-a7a8-e7a51eb5fc3e",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -133,7 +133,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Destaque E-CAN",
-      "uuid": "7af81eb7-67a9-4985-ad22-a6c5fdb216be",
+      "uuid": "8cbab3c0-756c-431a-bc04-d812f8a9fe8a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -167,7 +167,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Já Voltamos",
-      "uuid": "6034573b-ae10-4765-9939-3c5af07e40ca",
+      "uuid": "27b3c6b7-c80b-4557-b129-3630e72fae6c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -201,7 +201,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Encerramento",
-      "uuid": "5cd6d5b5-2cc3-4b4f-9d7d-2aee78952deb",
+      "uuid": "3d53ddb1-b30f-4f2e-997e-d5ea33042e77",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -235,7 +235,7 @@
     {
       "prev_ver": 503316480,
       "name": "Overlay - Privacidade (Pânico)",
-      "uuid": "940633f7-55d1-491d-9e68-84650375edfc",
+      "uuid": "7b56b1f4-927b-449e-8a45-45d055ac453d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -269,7 +269,7 @@
     {
       "prev_ver": 503316480,
       "name": "Global - Card Pop-up E-CAN",
-      "uuid": "6321bdcf-1ef6-41c7-89e2-44c7e9a1563b",
+      "uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -303,7 +303,7 @@
     {
       "prev_ver": 503316480,
       "name": "Global - Tarjas e Alertas",
-      "uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+      "uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -337,7 +337,7 @@
     {
       "prev_ver": 503316480,
       "name": "Webcam Virtooz",
-      "uuid": "f132cae9-5ae2-4f57-bc08-bbd4b13160e9",
+      "uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -362,7 +362,7 @@
     {
       "prev_ver": 503316480,
       "name": "Captura de Jogo (Automática)",
-      "uuid": "71121512-fb6b-4fd1-a94c-fece890cfe75",
+      "uuid": "ec749629-0c70-44eb-a6be-c1a4724c2f65",
       "id": "game_capture",
       "versioned_id": "game_capture",
       "settings": {
@@ -388,7 +388,7 @@
     {
       "prev_ver": 503316480,
       "name": "Captura de Tela (Reserva)",
-      "uuid": "b235e390-e37d-4ab1-add4-7af233b04fe0",
+      "uuid": "22885470-0a45-4f04-8ce5-5f12d2f802e5",
       "id": "monitor_capture",
       "versioned_id": "monitor_capture",
       "settings": {
@@ -410,7 +410,7 @@
     {
       "prev_ver": 503316480,
       "name": "Microfone Virtooz",
-      "uuid": "8b3eb1cf-5ef6-48b9-af09-fc781df9027c",
+      "uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "settings": {
@@ -431,7 +431,7 @@
         {
           "prev_ver": 503316480,
           "name": "1. Supressão de Ruído (IA RNNoise)",
-          "uuid": "3eda93e4-7b8f-407b-aea0-819463c74258",
+          "uuid": "0d495c96-c006-4cf6-a586-06e54cae2421",
           "id": "noise_suppress_filter_v2",
           "versioned_id": "noise_suppress_filter_v2",
           "settings": {
@@ -442,7 +442,7 @@
         {
           "prev_ver": 503316480,
           "name": "2. Noise Gate (Corta Silêncio)",
-          "uuid": "19fbb5a5-2aa6-4716-83b9-6a93912db18a",
+          "uuid": "8b41e71a-332b-4cd3-b669-74bd60c8322d",
           "id": "noise_gate_filter",
           "versioned_id": "noise_gate_filter",
           "settings": {
@@ -457,7 +457,7 @@
         {
           "prev_ver": 503316480,
           "name": "3. Compressor (Voz Firme)",
-          "uuid": "43113729-efe0-4527-bd27-fe90c5cea840",
+          "uuid": "02d340d0-e2e2-4df1-8d04-c3979376c715",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -472,7 +472,7 @@
         {
           "prev_ver": 503316480,
           "name": "4. Limitador (Anti-Estouro)",
-          "uuid": "473ec929-9403-4241-85fe-196ec803182f",
+          "uuid": "be14f355-a8bd-4dbd-8432-b0db2c743c20",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -487,7 +487,7 @@
     {
       "prev_ver": 503316480,
       "name": "Áudio do Jogo / PC",
-      "uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+      "uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
       "id": "wasapi_output_capture",
       "versioned_id": "wasapi_output_capture",
       "settings": {
@@ -509,7 +509,7 @@
     {
       "prev_ver": 503316480,
       "name": "01 - Começando em Breve",
-      "uuid": "ca84b66d-9c3b-435b-a8d5-a24c2dc3471a",
+      "uuid": "f92f82b7-a243-42c0-8084-de89e180e5e8",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -518,7 +518,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -573,7 +573,7 @@
           },
           {
             "name": "Overlay - Começando em Breve",
-            "source_uuid": "038522db-f2c7-45a2-936d-42f0913d30c3",
+            "source_uuid": "38fb4ff2-c0ba-49cc-8f56-e10be7fb8e21",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -628,7 +628,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -699,7 +699,7 @@
     {
       "prev_ver": 503316480,
       "name": "02 - Bate-Papo (Just Chatting)",
-      "uuid": "2d2a1342-3793-4ec6-af6b-ecadf640b1e3",
+      "uuid": "61bf7b01-f855-4adb-a1b1-ea536a24d1e6",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -708,7 +708,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -763,7 +763,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "8b3eb1cf-5ef6-48b9-af09-fc781df9027c",
+            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -818,7 +818,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "f132cae9-5ae2-4f57-bc08-bbd4b13160e9",
+            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -873,7 +873,7 @@
           },
           {
             "name": "Overlay - Bate-Papo",
-            "source_uuid": "526417b1-8856-47ec-b47e-753580827a99",
+            "source_uuid": "2c9910bb-20f0-431c-b8cb-1171d1a4f786",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -928,7 +928,7 @@
           },
           {
             "name": "Global - Card Pop-up E-CAN",
-            "source_uuid": "6321bdcf-1ef6-41c7-89e2-44c7e9a1563b",
+            "source_uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -983,7 +983,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1054,7 +1054,7 @@
     {
       "prev_ver": 503316480,
       "name": "03 - Gameplay",
-      "uuid": "d95c07d0-35af-4475-bf74-3c52bf6c4997",
+      "uuid": "67398f60-d07a-42f8-8778-06bb2d00e2d7",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1063,7 +1063,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1118,7 +1118,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "8b3eb1cf-5ef6-48b9-af09-fc781df9027c",
+            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1173,7 +1173,7 @@
           },
           {
             "name": "Captura de Tela (Reserva)",
-            "source_uuid": "b235e390-e37d-4ab1-add4-7af233b04fe0",
+            "source_uuid": "22885470-0a45-4f04-8ce5-5f12d2f802e5",
             "visible": false,
             "locked": false,
             "rot": 0,
@@ -1228,7 +1228,7 @@
           },
           {
             "name": "Captura de Jogo (Automática)",
-            "source_uuid": "71121512-fb6b-4fd1-a94c-fece890cfe75",
+            "source_uuid": "ec749629-0c70-44eb-a6be-c1a4724c2f65",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1283,7 +1283,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "f132cae9-5ae2-4f57-bc08-bbd4b13160e9",
+            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1338,7 +1338,7 @@
           },
           {
             "name": "Overlay - HUD Gameplay",
-            "source_uuid": "53f6e4d7-ebb2-4c2e-892a-c88e972cbe1e",
+            "source_uuid": "77a67636-ac33-4234-a7a8-e7a51eb5fc3e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1393,7 +1393,7 @@
           },
           {
             "name": "Global - Card Pop-up E-CAN",
-            "source_uuid": "6321bdcf-1ef6-41c7-89e2-44c7e9a1563b",
+            "source_uuid": "5501562b-15b2-4db2-9a7e-bc7614d3aa16",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1448,7 +1448,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1519,7 +1519,7 @@
     {
       "prev_ver": 503316480,
       "name": "04 - Destaque E-CAN",
-      "uuid": "93234149-2c26-46d2-a496-b4d103806a19",
+      "uuid": "98582ad6-f08a-47e7-85b4-b601e44e8c88",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1528,7 +1528,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1583,7 +1583,7 @@
           },
           {
             "name": "Microfone Virtooz",
-            "source_uuid": "8b3eb1cf-5ef6-48b9-af09-fc781df9027c",
+            "source_uuid": "672adc19-8023-4d73-8e07-94f2f48847c1",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1638,7 +1638,7 @@
           },
           {
             "name": "Webcam Virtooz",
-            "source_uuid": "f132cae9-5ae2-4f57-bc08-bbd4b13160e9",
+            "source_uuid": "bd1ddccb-8ac6-48e8-b0a7-d9dcb5bcfcd4",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1693,7 +1693,7 @@
           },
           {
             "name": "Overlay - Destaque E-CAN",
-            "source_uuid": "7af81eb7-67a9-4985-ad22-a6c5fdb216be",
+            "source_uuid": "8cbab3c0-756c-431a-bc04-d812f8a9fe8a",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1748,7 +1748,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1822,7 +1822,7 @@
     {
       "prev_ver": 503316480,
       "name": "05 - Já Voltamos (BRB)",
-      "uuid": "8e49e41a-7780-4c8a-a429-6e9db949fbf0",
+      "uuid": "41880448-861b-4e3b-a227-2f6ea2a4365f",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1831,7 +1831,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -1886,7 +1886,7 @@
           },
           {
             "name": "Overlay - Já Voltamos",
-            "source_uuid": "6034573b-ae10-4765-9939-3c5af07e40ca",
+            "source_uuid": "27b3c6b7-c80b-4557-b129-3630e72fae6c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1941,7 +1941,7 @@
           },
           {
             "name": "Global - Tarjas e Alertas",
-            "source_uuid": "7cb5cdaa-6c52-42a1-83c5-c188769c5021",
+            "source_uuid": "bfd64181-dcb6-49c7-a02c-984f7a3d0670",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2012,7 +2012,7 @@
     {
       "prev_ver": 503316480,
       "name": "06 - Encerramento",
-      "uuid": "337551f4-4bed-475a-b35c-cf8ee3f9fb5c",
+      "uuid": "6cc6d3b5-fb15-4e09-b8d9-b4863e170d63",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2021,7 +2021,7 @@
         "items": [
           {
             "name": "Áudio do Jogo / PC",
-            "source_uuid": "10fe8a52-9333-43a6-941e-11b1394158aa",
+            "source_uuid": "7486f90c-691f-4fee-a088-3ef6b6725c14",
             "visible": true,
             "locked": false,
             "rot": 0,
@@ -2076,7 +2076,7 @@
           },
           {
             "name": "Overlay - Encerramento",
-            "source_uuid": "5cd6d5b5-2cc3-4b4f-9d7d-2aee78952deb",
+            "source_uuid": "3d53ddb1-b30f-4f2e-997e-d5ea33042e77",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2147,7 +2147,7 @@
     {
       "prev_ver": 503316480,
       "name": "99 - PRIVACIDADE (Pânico)",
-      "uuid": "21f3e186-bb4c-4c51-9618-6c8cfe8a25c5",
+      "uuid": "6fce34dc-d1fb-45a2-858c-e48e43684ed5",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2156,7 +2156,7 @@
         "items": [
           {
             "name": "Overlay - Privacidade (Pânico)",
-            "source_uuid": "940633f7-55d1-491d-9e68-84650375edfc",
+            "source_uuid": "7b56b1f4-927b-449e-8a45-45d055ac453d",
             "visible": true,
             "locked": true,
             "rot": 0,
